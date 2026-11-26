@@ -1,0 +1,295 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' >
+<style>
+input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+	.ita{font-style:italic}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>17.  චතුරස්‍රයක සම්මුඛ කෝණ සමාන නම් එම චතුරස්‍රය සමාන්තරාස්‍රයකි.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top' width='500px'>
+<div style='width:500px;height:460px;' onmousemove='test(event)' >
+<svg width=500px height=460px  onmouseup='ups()' style=''>
+<g id='les1' style='display:none1'>
+<text x=0 y=18 style='font-size:20px' id='help'>ABCD චතුරස්‍රයේ  A&ang; = C&ang;, B&ang; = D&ang;</text>
+
+
+
+
+
+<g id='tr1'>
+<line x1=80px y1=250px x2=130px y2=50px stroke='blue' id="ln1" />
+<line x2=80px y2=250px x1=380px y1=250px stroke='blue' id="ln2"/>
+
+
+<circle cx=130px cy=50px r=2px />
+<circle cx=80px cy=250px r=2px />
+<circle cx=380px cy=250px r=2px />
+
+
+</g>
+<g id='tr2'>
+
+<line x2=430px y2=50px x1=380px y1=250px stroke='blue' id="ln3"/>
+<line x2=130px y2=50px x1=430px y1=50px stroke='blue' id="ln4"/>
+<circle cx=430px cy=50px r=2px />
+
+
+
+
+</g>
+<line x2=130px y2=50px x1=130px y1=50px stroke='blue' id="ln5"  stroke-dasharray='5,5'/>
+
+
+<g id='ang1' style='display:none'>
+
+<path d='M390,50 Q400,78 420,87' fill='none' stroke='red' id='ang'/>
+<path d='M385,50 Q400,83 418,92' fill='none' stroke='red' />
+</g>
+
+<g id='ang2' style='display:none'>
+<path d='M90,210 Q120,225 120,250' fill='none' stroke='red' />
+<path d='M88,215 Q118,230 116,250' fill='none' stroke='red' />
+</g>
+<g id='ang3' style='display:none'>
+<path d='M120,90 Q140,80 165,50' fill='none' stroke='red' />
+</g>
+<g id='ang4' style='display:none'>
+<path d='M345,252 Q364,224 385,220' fill='none' stroke='red' />
+</g>
+
+
+
+<text x=60px y=270px >B</text>
+<text x=390px y=270px >C</text>
+<text x=100px y=50px >A</text>
+<text x=440px y=50px  style=''>D</text>
+
+
+<foreignObject x="45" y="350" width="50" height="30">
+      <button onclick='step1()' style='width:40px' id='bt1' >1</button>
+  </foreignObject>
+<foreignObject x="90" y="350" width="50" height="30">
+      <button onclick='step2()' style='width:40px' id='bt2' disabled>2</button>
+  </foreignObject>
+  
+  
+  
+  
+  
+<foreignObject x="135" y="350" width="50" height="30">
+      <button onclick='step3()' style='width:40px' id='bt3' disabled>3</button>
+  </foreignObject>
+ 
+ </g>
+
+<g id='les2' style='display:none'>
+<text x=20 y=20 >G</text>
+
+
+<line x1=20 y1=180 x2=120 y2=20 stroke='black' />
+<line x1=40 y1=20 x2=350 y2=20 stroke='black' />
+<line x1=350 y1=20 x2=250 y2=180 stroke='black' />
+<line x1=20 y1=180 x2=320 y2=180 stroke='black' />
+
+<line x1=20 y1=180 x2=350 y2=20 stroke='black' />
+
+<line x1=120 y1=20 x2=200 y2=180 stroke='black' />
+<line x1=170 y1=20 x2=250 y2=180 stroke='black' />
+
+<path d="M152,115 145,100 156,95" fill='none' stroke='gray' />
+
+<path transform='translate(42,-19)' d="M152,115 145,100 156,95" fill='none' stroke='gray' />
+
+<text x=100 y=15 >A</text>
+<text x=190 y=200 >E</text>
+<text x=0 y=200 >B</text>
+<text x=240 y=200 >C</text>
+<text x=350 y=15 >D</text>
+<text x=170 y=15 >F</text>
+<text x=330 y=200 >H</text>
+<text x=0 y=240 >ABCD චතුරස්‍රයකි.   </text>
+
+<text x=0 y=270 >BD විකර්ණයට  ලම්භ වන සේ AE හා  CF  ඇඳ ඇත .  </text>
+
+<text x=0 y=300 >GAB&ang; = 70&deg;, DAE&ang; = 60&deg;</text>
+<text x=0 y=330 >DCH&ang; = 70&deg;, BCF&ang; = 60&deg;</text>
+
+<text x=110 y=50 fill='blue' style='font-style:italic'>a&deg;</text>
+<text x=155 y=35 fill='blue' style='font-style:italic'>b&deg;</text>
+<text x=180 y=35 fill='blue' style='font-style:italic'>c&deg;</text>
+<text x=300 y=35 fill='blue' style='font-style:italic'>d&deg;</text>
+<text x=310 y=55 fill='blue' style='font-style:italic'>e&deg;</text>
+
+<text x=40 y=160 fill='blue' style='font-style:italic'>f&deg;</text>
+<text x=60 y=175 fill='blue' style='font-style:italic'>g&deg;</text>
+<text x=172 y=175 fill='blue' style='font-style:italic'>h&deg;</text>
+<text x=200 y=175 fill='blue' style='font-style:italic'>i&deg;</text>
+<text x=250 y=165 fill='blue' style='font-style:italic'>j&deg;</text>
+
+</g> 
+
+</svg>
+</div>
+
+</td><td style='vertical-align:top;'><div  style='font-size:16px;text-align:center' class="" id="mark">
+</div>
+<pre id="inf" style='font-size:16px;'></pre>
+
+<pre style='font-size:16px;' class=""  id="infbox"></pre>
+<button onclick="ok1()" style="display:none" class='' id="but1">හරි වැරදි</button>
+
+
+<pre id='check1' style='font-size:16px;'></pre>
+<pre id='check2' style='font-size:18px;color:blue'></pre>
+</td></tr>
+<tr><td colspan=2>
+
+
+<button onclick="ex()"   class=''  id="btn" >අභ්‍යාස</button>
+
+<button onclick="again()"   >නැවත</button>
+
+</td></tr>
+
+</table>
+
+
+<script>
+
+function step1(){
+ang1.style.display='block';
+ang2.style.display='block';
+ang3.style.display='block';
+ang4.style.display='block';
+inf.innerHTML="A&ang; + B&ang; + C&ang;  + D&ang; = 360&deg;<br>චතුරස්‍රයක අභ්‍යන්තර කෝණ එකතුව.";
+
+
+
+bt1.disabled=true;
+bt2.disabled=false;
+}
+function step2(){
+inf.innerHTML+="<br>  C&ang; = A&ang;   D&ang; = B&ang;<br>&therefore;A&ang; + B&ang; + A&ang;  + B&ang; = 360&deg;<br> 2A&ang;  + 2B&ang; = 360&deg;<br>  A&ang;  +  B&ang; = 180&deg; <br>  AD // BC<br>මිත්‍රකෝණ  180&deg; බැවින්. ";
+
+ang2.style.display='block';
+ang3.style.display='block';
+
+ang1.style.display='none';
+ang4.style.display='none';
+bt2.disabled=true;
+bt3.disabled=false;
+}
+
+
+
+
+
+
+function step3(){
+inf.innerHTML+="<br><br>A&ang; + B&ang; + C&ang;  + D&ang; = 360&deg;<br>චතුරස්‍රයක අභ්‍යන්තර කෝණ එකතුව.<br>  B&ang; = D&ang;   C&ang; = A&ang;<br>&therefore;A&ang; + D&ang; + A&ang;  + D&ang; = 360&deg;<br> 2A&ang;  + 2D&ang; = 360&deg;<br>  A&ang;  +  D&ang; = 180&deg; <br>  AB // DC<br>මිත්‍රකෝණ  180&deg; බැවින්. <br><span style='font-size:20px;color:blue'>ABCD සමාන්තරාස්‍රයකි. <br>සම්මුඛ පාද සමාන්තර නිසා. </span>";
+
+ang1.style.display='block';
+ang3.style.display='block';
+ang2.style.display='none';
+ang4.style.display='none';
+bt3.disabled=true;
+bt1.disabled=false;
+}
+
+
+
+
+var boc;
+var num=1; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+inf.innerHTML="";
+help.style.display='none'; 
+btn.disabled=true;
+num++;
+
+les1.style.display='none';
+
+if(num==2){
+
+les2.style.display='block';
+but1.style.display='block';
+btn.innerHTML="අභ්‍යාස  "
+infbox.innerHTML="<br>i.   <i>a</i>&deg; = <input type='text' id='ans1' /><br><br>ii.  <i>j</i>&deg; = <input type='text' id='ans2' /><br><br>iii. <i>f</i>&deg; = <input type='text' id='ans3' /><br><br>iv.  <i>g</i>&deg; = <input type='text' id='ans4' /><br><br>v.   <i>d</i>&deg; = <input type='text' id='ans5' /><br><br>vi.  <i>e</i>&deg; = <input type='text' id='ans6' /><br><br>vii. <i>f</i>&deg; + <i>g</i>&deg; <select id='ans7' class='ita'><option>?</option><option><i>a</i>&deg;  + <i>h</i>&deg;</option><option><i>d</i>&deg;  + <i>e</i>&deg;</option><option>60&deg;</option></select><br><br>viii.<i>c</i>&deg; = <input type='text' id='ans8' /><br><br>ix.  <i>h</i>&deg; = <input type='text' id='ans9' /><br><br>x.   <i>b</i>&deg; = <select id='ans10' class='ita'><option>?</option><option><i>c</i>&deg; + <i>d</i>&deg;</option><option>130&deg;</option><option><i>i</i>&deg;</option></select>";
+
+
+}
+
+
+
+}
+
+
+var ans=0;var cw1,cw2,cw3,cw4,cw5,cw6,cw7,cw8,cw9,cw10;
+function ok1(){
+btn.disabled=false;
+but1.style.display='none';
+if(num==2 && ans1.value==50){cw1='&check;';m++;}else{cw1='&cross;'}
+
+if(num==2 && ans2.value==50){cw2='&check;';m++;}else{cw2='&cross;'}
+
+if(num==2 && ans3.value==40){cw3='&check;';m++;}else{cw3='&cross;'}
+
+if(num==2 && ans4.value==30){cw4='&check;';m++;}else{cw4='&cross;'}
+if(num==2 && ans5.value==30){cw5='&check;';m++;}else{cw5='&cross;'}
+if(num==2 && ans6.value==40){cw6='&check;';m++;}else{cw6='&cross;'}
+
+if(num==2 && ans7.selectedIndex==2){cw7='&check;';m++;}else{cw7='&cross;'}
+
+if(num==2 && ans8.value==60){cw8='&check;';m++;}else{cw8='&cross;'}
+
+if(num==2 && ans9.value==60){cw9='&check;';m++;}else{cw9='&cross;'}
+if(num==2 && ans10.selectedIndex==3){cw10='&check;';m++;}else{cw10='&cross;'}
+
+check1.innerHTML="<br>i.    <i>a</i>&deg; = "+ans1.value+"&deg; <span style='color:red'>"+cw1+"</span><br>ii.   <i>j</i>&deg; = "+ans2.value+"&deg; <span style='color:red'>"+cw2+"</span><br>iii.  <i>f</i>&deg; = "+ans3.value+"&deg; <span style='color:red'>"+cw3+"</span><br>iv.   <i>g</i>&deg; = "+ans4.value+"&deg; <span style='color:red'>"+cw4+"</span><br>v.    <i>d</i>&deg; =  "+ans5.value+"&deg; <span style='color:red'>"+cw5+"</span><br>vi.   <i>e</i>&deg; = "+ans6.value+"&deg; <span style='color:red'>"+cw6+"</span><br>vii.  <i>f</i>&deg; + <i>g</i>&deg; = "+ans7.value+" <span style='color:red'>"+cw7+"</span><br>viii. <i>c</i>&deg; = "+ans8.value+"&deg; <span style='color:red'>"+cw8+"</span><br>ix.   <i>h</i>&deg; = "+ans9.value+"&deg; <span style='color:red'>"+cw9+"</span><br>x.    <i>b</i>&deg; = <i>"+ans10.value+"</i> <span style='color:red'>"+cw10+"</span>";
+
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + (m *10)+"%";
+infbox.innerHTML="";
+if(m==10){check2.innerHTML="ABCD සමාන්තරාස්‍රයකි. <br>AECF සමාන්තරාස්‍රයකි. ";}
+}
+
+
+
+
+
+
+function again(){window.location.reload();}
+</script>
+
+
+
+
+</body></html>

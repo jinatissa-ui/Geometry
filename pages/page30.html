@@ -1,0 +1,337 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' >
+<style>
+input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>27.  ත්‍රිකෝණයක එක පාදයකට සමාන්තරව අඳින ලද සරල රේඛාවක් එහි ඉතිරි පාද දෙක සමානුපාතිකව බෙදයි.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top' width='500px'>
+<div style='width:500px;height:460px;' onmousemove='test(event)' >
+<svg width=500px height=460px  onmouseup='ups()' style=''>
+<g id='les1' style='display:none1'>
+<text x=180 y=400 style='font-size:20px' id='help'>BC // DE</text>
+
+
+<path id='tr1' d="M250,100 160,250 280,250Z" fill='none' />
+
+<path id='tr2' d="M100,350 160,250 280,250Z" fill='none' />
+
+<path id='tr3' d="M300,350 280,250 160,250Z" fill='none' />
+
+ <line fill="none" id="svg_1" stroke="blue" x1="100" x2="250" y1="350" y2="100"/>
+  <line fill="none" id="svg_2" stroke="blue" x1="250" x2="300" y1="100" y2="350"/>
+  <line fill="none" id="svg_3" stroke="blue" x1="100" x2="300" y1="350" y2="350"/>
+  <line fill="none" id="svg_4" stroke="blue" x1="160" x2="280" y1="250" y2="250"/>
+  
+  
+  <line fill="none" id="dc" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" x1="160" x2="160" y1="250" y2="250"/>
+  
+  <line fill="none" id="be" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" x1="100" x2="100" y1="350" y2="350"/>
+  
+  
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_8" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="238.5" xml:space="preserve" y="95.40625">A</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_9" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="85.5" xml:space="preserve" y="362.40625">B</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_10" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="312.5" xml:space="preserve" y="359.40625">C</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_11" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="146.5" xml:space="preserve" y="248.40625">D</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_12" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="290.5" xml:space="preserve" y="247.40625">E</text>
+  <line fill="none" id="svg_14" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" x1="220.5" x2="230.5" y1="240.40625" y2="249.40625"/>
+  <line fill="none" id="svg_15" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" x1="231.5" x2="220.5" y1="250.40625" y2="257.40625"/>
+  <line fill="none" id="svg_16" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" x1="210.5" x2="220.5" y1="339.40625" y2="348.40625"/>
+  <line fill="none" id="svg_17" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" x1="221.5" x2="208.5" y1="350.40625" y2="357.40625"/>
+<foreignObject x="45" y="430" width="50" height="30">
+      <button onclick='step1()' style='width:40px' id='bt1' >1</button>
+  </foreignObject>
+<foreignObject x="90" y="430" width="50" height="30">
+      <button onclick='step2()' style='width:40px' id='bt2' disabled>2</button>
+  </foreignObject>
+  
+  <foreignObject x="135" y="430" width="50" height="30">
+      <button onclick='step3()' style='width:40px' id='bt3' disabled>3</button>
+  </foreignObject>
+  
+  <foreignObject x="180" y="430" width="50" height="30">
+      <button onclick='step4()' style='width:40px' id='bt4' disabled>4</button>
+  </foreignObject>
+  
+   <foreignObject x="225" y="430" width="50" height="30">
+      <button onclick='step5()' style='width:40px' id='bt5' disabled>5</button>
+  </foreignObject>
+
+ 
+ </g>
+
+<g id='les2' transform='translate(0,-20)scale(0.8)' style='display:none'>
+<text x=20 y=40 style='font-size:24px'>1). </text>
+<text x=360 y=270 style='font-size:24px'>DE // FG // BC</text>
+<line fill="none" id="svg_1" stroke="#000000" x1="250.5" x2="142.5" y1="41.40625" y2="222.40625"/>
+  <line fill="none" id="svg_2" stroke="#000000" x1="250.5" x2="300.5" y1="40.40625" y2="220.40625"/>
+  <line fill="none" id="svg_3" stroke="#000000" x1="143.5" x2="301.5" y1="220" y2="220.40625"/>
+  <line fill="none" id="svg_4" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="209.5" x2="269.5" y1="110" y2="110"/>
+  <line fill="none" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="178.5" x2="284.5" y1="160" y2="160"/>
+  <line fill="none" id="svg_6" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="236.5" x2="247.5" y1="103.40625" y2="109.40625"/>
+  <line fill="none" id="svg_7" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="247.5" x2="237.5" y1="108.40625" y2="116.40625"/>
+  <line fill="none" id="svg_11" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="230.5" x2="241.5" y1="211.40625" y2="219.40625"/>
+  <line fill="none" id="svg_12" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="241.5" x2="230.5" y1="218.40625" y2="226.40625"/>
+  <line fill="none" id="svg_13" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="232.5" x2="245.5" y1="151.40625" y2="159.40625"/>
+  <line fill="none" id="svg_14" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="245.5" x2="231.5" y1="158.40625" y2="166.40625"/>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_16" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="244.5" xml:space="preserve" y="38.40625">A</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_17" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="135.5" xml:space="preserve" y="236.40625">B</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_19" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="311.5" xml:space="preserve" y="232.40625">C</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_20" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="197.5" xml:space="preserve" y="109.40625">D</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_21" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="282.5" xml:space="preserve" y="107.40625">E</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_22" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="166.5" xml:space="preserve" y="164.40625">F</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_23" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="297.5" xml:space="preserve" y="164.40625">G</text>
+  </g>
+  
+  <g id='les3' transform='translate(0,70)scale(0.8)' style='display:none'>
+<text x=20 y=260 style='font-size:22px'>2).  </text>
+  <text x=360 y=300 style='font-size:22px'>XY // QR</text>
+  <text x=360 y=330 style='font-size:22px'>YZ // RS</text>
+  <text x=360 y=360 style='font-size:22px'>PX : XQ = 2 : 3</text>
+  <text x=360 y=390 style='font-size:22px'>PZ  = 8cm</text>
+  
+  
+  <line fill="none" id="svg_24" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="231.5" x2="231.5" y1="251.40625" y2="457.40625"/>
+  <line fill="none" id="svg_25" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="100.5" x2="230.5" y1="400.40625" y2="455.40625"/>
+  <line fill="none" id="svg_26" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="231.5" x2="100.5" y1="251.40625" y2="399.40625"/>
+  <line fill="none" id="svg_27" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="231.5" x2="320.5" y1="252.40625" y2="409.40625"/>
+  <line fill="none" id="svg_28" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="320.5" x2="231.5" y1="409.40625" y2="455.40625"/>
+  <line fill="none" id="svg_29" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="170.5" x2="230.5" y1="320.40625" y2="341.40625"/>
+  <line fill="none" id="svg_30" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="231.5" x2="269.5" y1="340.40625" y2="319.40625"/>
+  <line fill="none" id="svg_31" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="203.5" x2="208.5" y1="325.40625" y2="334.40625"/>
+  <line fill="none" id="svg_32" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="200.5" x2="209.5" y1="337.40625" y2="334.40625"/>
+  <line fill="none" id="svg_33" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="178.5" x2="182.5" y1="423.40625" y2="435.40625"/>
+  <line fill="none" id="svg_34" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="181.5" x2="169.5" y1="435.40625" y2="437.40625"/>
+  <line fill="none" id="svg_35" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="241.5" x2="253.5" y1="325.40625" y2="329.40625"/>
+  <line fill="none" id="svg_36" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="249.5" x2="258.5" y1="321.40625" y2="324.40625"/>
+  <line fill="none" id="svg_37" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="252.5" x2="248.5" y1="328.40625" y2="339.40625"/>
+  <line fill="none" id="svg_38" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="258.5" x2="255.5" y1="325.40625" y2="336.40625"/>
+  <line fill="none" id="svg_40" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="265.5" x2="280.5" y1="427.40625" y2="429.40625"/>
+  <line fill="none" id="svg_41" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="276.5" x2="292.5" y1="423.40625" y2="424.40625"/>
+  <line fill="none" id="svg_42" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="280.5" x2="277.5" y1="432.40625" y2="440.40625"/>
+  <line fill="none" id="svg_43" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="289.5" x2="287.5" y1="426.40625" y2="433.40625"/>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_44" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="240.5" xml:space="preserve" y="249.40625">P</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_45" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="90.5" xml:space="preserve" y="405.40625">Q</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_46" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="237.5" xml:space="preserve" y="473.40625">R</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_47" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="328.5" xml:space="preserve" y="415.40625">S</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_49" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="223.5" xml:space="preserve" y="366.40625">Y</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_50" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="158.5" xml:space="preserve" y="321.40625">X</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_51" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="286.5" xml:space="preserve" y="325.40625">Z</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_52" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="187.5" xml:space="preserve" y="289.40625">2</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_53" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="124.5" xml:space="preserve" y="361.40625">3</text>
+  </g>
+</svg>
+</div>
+
+</td><td style='vertical-align:top;'><div  style='font-size:16px;text-align:center' class="" id="mark">
+</div>
+<pre id="inf" style='font-size:16px;'></pre>
+
+<pre style='font-size:16px;' class=""  id="infbox"></pre>
+<button onclick="ok1()" style="display:none" class='' id="but1">හරි වැරදි</button>
+<button onclick="ok2()" style="display:none" class='' id="but2">හරි වැරදි</button>
+
+<pre id='check1' style='font-size:16px;'></pre>
+<pre id='check2' style='font-size:16px;'></pre>
+</td></tr>
+<tr><td colspan=2>
+
+
+<button onclick="ex()"   class=''  id="btn" >අභ්‍යාස 1</button>
+
+<button onclick="again()"   >නැවත</button>
+
+</td></tr>
+
+</table>
+
+
+<script>
+var n1=160;var n2=250;var n3=100;var n4=350;
+function ani1(){
+var t=setTimeout('ani1()',10);
+n1++;n3=n3+1.3;
+
+n2=n2+0.7;n4=n4-0.7;
+if(n1>300){
+n1=300;
+
+clearTimeout(t);
+}
+dc.setAttribute('x2',n1);
+dc.setAttribute('y2',n2);
+be.setAttribute('x2',n3);
+be.setAttribute('y2',n4);
+}
+
+
+
+function step1(){
+inf.innerHTML="";
+n1=160;n2=250;n3=100;n4=350;
+dc.setAttribute('x2',n1);
+dc.setAttribute('y2',n2);
+be.setAttribute('x2',n3);
+be.setAttribute('y2',n4);
+tr1.setAttribute('fill','none');
+tr2.setAttribute('fill','none');
+tr3.setAttribute('fill','none');
+inf.innerHTML+="<br>DC හා BE යාකරමු.<br>";
+
+ani1();
+bt1.disabled=true;
+bt2.disabled=false;
+
+
+}
+
+function step2(){
+inf.innerHTML+="<br>ADE&xutri; : BDE&xutri; = AD : DB<br>(එකම උසක් ඇති ත්‍රිකෝණ )";
+tr1.setAttribute('fill','#fcc');
+tr2.setAttribute('fill','#cfc');
+bt2.disabled=true;
+bt3.disabled=false;
+}
+function step3(){
+inf.innerHTML+="<br><br>ADE&xutri; : CED&xutri; = AE : EC<br>(එකම උසක් ඇති ත්‍රිකෝණ )";
+tr2.setAttribute('fill','none');
+tr1.setAttribute('fill','#fcc');
+tr3.setAttribute('fill','#ccf');
+bt3.disabled=true;
+bt4.disabled=false;
+}
+function step4(){
+inf.innerHTML+="<br><br>BDE&xutri; = CED&xutri; <br>(DE//BC අතර ඇති ත්‍රිකෝණ )";
+tr1.setAttribute('fill','none');
+tr2.setAttribute('fill','#cfc');
+tr3.setAttribute('fill','#ccf');
+tr3.setAttribute('opacity','0.5');
+bt4.disabled=true;
+bt5.disabled=false;
+}
+
+function step5(){
+inf.innerHTML+="<br><br>&therefore; ADE&xutri; : BDE&xutri; = ADE&xutri; : CED&xutri;<br><span style='font-size:20px;color:blue'>&therefore;  AD : DB = AE : EC</span> <br><br><span id='box' style='font-size:12px'></span><br><br><span id='box2' style='color:blue'></span>";
+katex.render(algebra.toTex('\\cfrac{ADE\\triangle}{BDE\\triangle} = \\cfrac{ADE\\triangle}{CED\\triangle}'),box);
+
+katex.render(algebra.toTex('\\cfrac{AD}{DB} = \\cfrac{AE}{EC}'),box2);
+bt5.disabled=true;
+bt1.disabled=false;
+
+tr1.setAttribute('fill','#fcc');
+
+}
+
+var boc;
+var num=1; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+inf.innerHTML="";
+help.style.display='none'; 
+btn.disabled=true;
+num++;
+
+les1.style.display='none';
+
+if(num==2){
+les3.style.display='none';
+les2.style.display='block';
+but1.style.display='block';
+btn.innerHTML="අභ්‍යාස 2 "
+infbox.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br><br>i.   AD : DF = <select id='ans1'><option>?</option><option>DF : FB </option><option>AE : EG</option><option>DE : FG</option></select><br><br>ii.  AE : EC = <select id='ans2'><option>?</option><option>AD : DB</option> <option>DE : BC</option><option>AD : AB</option></select><br><br>iii. AF : FB = <select id='ans3'><option>?</option><option>FG : BC</option><option>AG : AC </option><option>AG : GC</option></select><br><br>iv.  AG : AC = <select id='ans4'><option>?</option><option>AF : AC</option><option>DE : BC</option><option>AF : AB</option></select><br><br>v.   AD : FB = <select id='ans5'><option>?</option><option>AE : GC</option><option>BF : GC</option><option>DE : BC</option></select>";
+
+
+}
+if(num==3){
+inf.innerHTML="";
+les3.style.display='block';
+but2.style.display='block';
+but1.style.display='none';
+btn.style.display='none';
+infbox.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br><br>i.   PX : PQ = <select id='ans6'><option>?</option><option>PY : YR</option><option>YR : PR</option><option>PY : PR</option></select><br><br>ii.  PZ : PS = <select id='ans7'><option>?</option><option>PY : PR</option><option>PR : PY</option><option>PY : RY </option></select><br><br>iii. PZ : PS = <select id='ans8'><option>?</option><option>3 : 2</option><option>2 : 5</option><option>2 : 3 </option></select><br><br>iv.  PS = <input type='text' id='ans9' />cm<br><br>v.   ZS = <input type='text' id='ans10' />cm";
+
+
+}
+
+
+}
+
+
+var ans=0;var cw1,cw2,cw3,cw4,cw5,cw6,cw7,cw8,cw9,cw10;
+function ok1(){
+btn.disabled=false;
+but1.style.display='none';
+if(num==2 && ans1.selectedIndex==2){cw1='&check;';m++;}else{cw1='&cross;'}
+
+if(num==2 && ans2.selectedIndex==1){cw2='&check;';m++;}else{cw2='&cross;'}
+if(num==2 && ans3.selectedIndex==3){cw3='&check;';m++;}else{cw3='&cross;'}
+if(num==2 && ans4.selectedIndex==3){cw4='&check;';m++;}else{cw4='&cross;'}
+if(num==2 && ans5.selectedIndex==1){cw5='&check;';m++;}else{cw5='&cross;'}
+
+check1.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br>i.    AD : DF = "+ans1.value+" <span style='color:red'>"+cw1+"</span><br>ii.   AE : EC = "+ans2.value+" <span style='color:red'>"+cw2+"</span><br>iii.  AF : FB = "+ans3.value+" <span style='color:red'>"+cw3+"</span><br>iv.   AG : AC = "+ans4.value+" <span style='color:red'>"+cw4+"</span><br>v.    AD : FB = "+ans5.value+" <span style='color:red'>"+cw5+"</span>";
+
+infbox.innerHTML="";
+
+}
+function ok2(){
+btn.disabled=false;
+but2.style.display='none';
+
+
+if(num==3 && ans6.selectedIndex==3){cw6='&check;';m++;}else{cw6='&cross;'}
+if(num==3 && ans7.selectedIndex==1){cw7='&check;';m++;}else{cw7='&cross;'}
+if(num==3 && ans8.selectedIndex==2){cw8='&check;';m++;}else{cw8='&cross;'}
+if(num==3 && ans9.value==20){cw9='&check;';m++;}else{cw9='&cross;'}
+if(num==3 && ans10.value==12){cw10='&check;';m++;}else{cw10='&cross;'}
+
+
+check2.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br>i.   PX : PQ =  "+ans6.value+" <span style='color:red'>"+cw6+"</span><br>ii.  PZ : PS =  "+ans7.value+" <span style='color:red'>"+cw7+"</span><br>iii. PZ : PS =   "+ans8.value+"  <span style='color:red'>"+cw8+"</span><br>iv.  PS  =  "+ans9.value+"cm <span style='color:red'>"+cw9+"</span><br>v.   ZS  =  "+ans10.value+"cm <span style='color:red'>"+cw10+"</span>";
+
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + (m *10)+"%";
+infbox.innerHTML="";
+}
+
+
+
+
+
+
+
+
+
+
+function again(){window.location.reload();}
+</script>
+
+
+
+
+</body></html>

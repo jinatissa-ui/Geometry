@@ -1,0 +1,303 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' >
+<style>
+
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>7.  ත්‍රිකෝණයක  පාද තුන  තවත් ත්‍රිකෝණයක පාද තුනට  සමාන නම්  එම  ත්‍රිකෝණ දෙක අංගසම වේ.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top' width='500px'>
+<div style='width:500px;height:460px;' onmousemove='test(event)' >
+<svg width=500px height=460px  onmouseup='ups()' style=''>
+<g id='les1' style='display:none1'>
+<text x=0 y=18 style='font-size:26px' id='help'>පා.පා.පා. අවස්ථාව.</text>
+
+
+
+
+
+<g id='tr1'>
+<line x1=30px y1=250px x2=180px y2=70px stroke='blue' id="ln1" />
+<line x2=180px y2=70px x1=230px y1=250px stroke='blue' id="ln2"/>
+<line x2=30px y2=250px x1=230px y1=250px stroke='blue' id="ln3"/>
+<circle cx=180px cy=70px r=2px />
+<circle cx=30px cy=250px r=2px />
+<circle cx=230px cy=250px r=2px />
+
+
+
+<line x1=140px y1=240px x2=140px y2=260px stroke='black'  />
+<line x1=135px y1=240px x2=135px y2=260px stroke='black'  />
+
+<line x1=105px y1=145px x2=120px y2=160px stroke='black'  />
+<line x1=101px y1=148px x2=116px y2=163px stroke='black'  />
+<line x1=97px y1=152px x2=112px y2=167px stroke='black'  />
+
+<line x1=195px y1=175px x2=220px y2=170px stroke='black'  />
+</g>
+
+
+<text x=20px y=270px >A</text>
+<text x=230px y=270px >B</text>
+<text x=180px y=60px >C</text>
+
+<g id='tr2' transform='translate(250,0)'>
+<line x1=30px y1=250px x2=180px y2=70px stroke='blue' id="ln4" />
+<line x2=180px y2=70px x1=230px y1=250px stroke='blue' id="ln5"/>
+<line x2=30px y2=250px x1=230px y1=250px stroke='blue' id="ln6"/>
+<circle cx=180px cy=70px r=2px />
+<circle cx=30px cy=250px r=2px />
+<circle cx=230px cy=250px r=2px />
+
+
+<line x1=140px y1=240px x2=140px y2=260px stroke='black'  />
+<line x1=135px y1=240px x2=135px y2=260px stroke='black'  />
+<line x1=105px y1=145px x2=120px y2=160px stroke='black'  />
+<line x1=101px y1=148px x2=116px y2=163px stroke='black'  />
+<line x1=97px y1=152px x2=112px y2=167px stroke='black'  />
+
+<line x1=195px y1=175px x2=220px y2=170px stroke='black'  />
+</g>
+<text x=270px y=270px >P</text>
+<text x=480px y=270px >Q</text>
+<text x=430px y=60px >R</text>
+
+<foreignObject x="45" y="350" width="50" height="30">
+      <button onclick='step1()' style='width:40px' id='bt1' >1</button>
+  </foreignObject>
+<foreignObject x="90" y="350" width="50" height="30">
+      <button onclick='step2()' style='width:40px' id='bt2' disabled>2</button>
+  </foreignObject>
+<foreignObject x="135" y="350" width="50" height="30">
+      <button onclick='step3()' style='width:40px' id='bt3' disabled>3</button>
+  </foreignObject>
+ <foreignObject x="180" y="350" width="50" height="30">
+      <button onclick='step4()' style='width:40px' id='bt4' disabled>4</button>
+  </foreignObject> 
+ </g>
+
+<g id='les2' style='display:none'>
+<text x=20 y=20 >1).</text>
+
+<line x1=80 y1=170 x2=220 y2=25 stroke='black' />
+<line x1=0 y1=170 x2=430 y2=170 stroke='black' />
+<line x1=360 y1=170 x2=220 y2=25 stroke='black' />
+<line x1=220 y1=170 x2=220 y2=25 stroke='black' />
+
+<text x=200 y=20 >A</text>
+<text x=0 y=185 >E</text>
+<text x=80 y=185 >B</text>
+<text x=220 y=185 >D</text>
+<text x=360 y=185 >C</text>
+<text x=430 y=185 >F</text>
+<text x=180 y=220 >AB = AC ,   BD = CD</text>
+
+
+
+
+
+
+
+</g> 
+<g id='les3' style='display:none'>
+<text x=20 y=250 >2).</text>
+
+<line x1=100 y1=250 x2=50 y2=400 stroke='black' />
+<line x1=50 y1=400 x2=300 y2=400 stroke='black' />
+<line x1=100 y1=250 x2=350 y2=250 stroke='black' />
+<line x1=350 y1=250 x2=300 y2=400 stroke='black' />
+<line x1=100 y1=250 x2=300 y2=400 stroke='black' />
+
+<line x1=50 y1=400 x2=350 y2=250 stroke='black' />
+<text x=30 y=415 >P</text>
+<text x=310 y=415 >Q</text>
+<text x=360 y=245 >R</text>
+<text x=85 y=245 >S</text>
+<text x=190 y=355 >T</text>
+<circle cx=200 cy=325 r=2 fill='black' />
+
+<text x=50 y=445 >SP = RQ , SR = PQ</text>
+</g> 
+</svg>
+</div>
+
+</td><td style='vertical-align:top;'><div  style='font-size:16px;text-align:center' class="" id="mark">
+</div>
+<pre id="inf" style='font-size:16px;'></pre>
+
+<pre  style='font-size:16px;' class=""  id="infbox"></pre>
+<button onclick="ok1()" style="display:none" class='' id="but1">හරි වැරදි</button>
+<button onclick="ok2()" style="display:none" class='' id="but2">හරි වැරදි</button>
+
+<pre id='check1' style='font-size:16px;'></pre>
+<pre id='check2' style='font-size:16px;'></pre>
+</td></tr>
+<tr><td colspan=2>
+
+
+<button onclick="ex()"   class=''  id="btn" >අභ්‍යාස 1</button>
+
+<button onclick="again()"   >නැවත</button>
+
+</td></tr>
+
+</table>
+
+
+<script>
+function step1(){
+inf.innerHTML="ABC&xutri; හා  PQR&xutri;<br>AB   =   PQ  ";
+ln3.setAttribute('stroke','red');
+ln6.setAttribute('stroke','red');
+bt1.disabled=true;
+bt2.disabled=false;
+}
+function step2(){
+inf.innerHTML+="<br>AC   =   PR  ";
+ln3.setAttribute('stroke','blue');
+ln6.setAttribute('stroke','blue');
+ln1.setAttribute('stroke','red');
+ln4.setAttribute('stroke','red');
+bt2.disabled=true;
+bt3.disabled=false;
+}
+
+function step3(){
+inf.innerHTML+="<br>BC   =   QR  ";
+ln1.setAttribute('stroke','blue');
+ln4.setAttribute('stroke','blue');
+ln2.setAttribute('stroke','red');
+ln5.setAttribute('stroke','red');
+bt3.disabled=true;
+bt4.disabled=false;
+}
+
+function step4(){
+
+//ani.setAttribute('attributeName','transform');
+ln2.setAttribute('stroke','blue');
+ln5.setAttribute('stroke','blue');
+inf.innerHTML+="<br><span id='inf2'></span>";
+ani();
+bt4.disabled=true;
+bt1.disabled=false;
+}
+var nn=250;
+function ani(){
+var t=setTimeout('ani()',20)
+nn--;
+tr2.setAttribute('transform','translate('+nn+',0)');
+if(nn<0){tr2.setAttribute('transform','translate(0,0)');
+inf2.innerHTML="&therefore;ABC&xutri;   &equiv;   PQR&xutri;   <br>ත්‍රිකෝණ දෙක අංගසම වේ.";
+}
+if(nn<-100){tr2.setAttribute('transform','translate(250,0)');nn=250;clearTimeout(t);
+
+inf.innerHTML+="<br>අනුරූප අංගද සමානවේ. <br>BAC&ang;  =  QPR&ang;  <br>ABC&ang;  =  PQR&ang;  <br>ACB&ang;  =  PRQ&ang;  ";
+
+}
+
+}
+
+
+var boc;
+var num=1; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+inf.innerHTML="";
+help.style.display='none'; 
+btn.disabled=true;
+num++;
+
+les1.style.display='none';
+
+if(num==2){
+les3.style.display='none';
+les2.style.display='block';
+but1.style.display='block';
+btn.innerHTML="අභ්‍යාස 2 "
+infbox.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br><br>i.   AD = <select id='ans1'><option>?</option><option>BD</option><option>AD</option><option>DC</option></select><br><br>ii.  ABD&xutri; &equiv; <select id='ans2'><option>?</option><option>ABE&xutri; </option><option>ADC&xutri;</option><option>AFC&xutri;</option></select><br><br>iii. BAD&ang; = <select id='ans3'><option>?</option><option>ABD&ang;</option><option>ACD&ang;</option><option>DAC&ang;</option></select><br><br>iv.  ABE&ang; = <select id='ans4'><option>?</option><option>ACF&ang;</option><option>ADC&ang;</option><option>DAB&ang;</option></select><br><br>v.   ADB&ang; = <select id='ans5'><option>?</option><option>ADF&ang;</option><option>ACF&ang;</option><option>ABE&ang;</option></select><br>";
+
+
+}
+if(num==3){
+inf.innerHTML="";
+les3.style.display='block';
+but2.style.display='block';
+but1.style.display='none';
+btn.style.display='none';
+infbox.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br><br>i.   PR = <select id='ans6'><option>?</option><option>SR</option><option>QS</option><option>PR</option></select><br><br>ii.  PSR&xutri; &equiv; <select id='ans7'><option>?</option><option>STR&xutri; </option><option>PQR&xutri;</option><option>PQT&xutri;</option></select><br><br>iii. PSR&ang; = <select id='ans8'><option>?</option><option>PQR&ang;</option><option>STR&ang;</option><option>PTQ&ang;</option></select><br><br>iv.  SPR&ang; = <select id='ans9'><option>?</option><option>QRP&ang;</option><option>SQR&ang;</option><option>PST&ang;</option></select><br><br>v.   PS // <select id='ans10'><option>?</option><option>SR</option><option>QP</option><option>QR</option></select>";
+
+
+}
+
+
+}
+
+
+var ans=0;var cw1,cw2,cw3,cw4,cw5,cw6,cw7,cw8,cw9,cw10;
+function ok1(){
+btn.disabled=false;
+but1.style.display='none';
+if(num==2 && ans1.selectedIndex==2){cw1='&check;';m++;}else{cw1='&cross;'}
+if(num==2 && ans2.selectedIndex==2){cw2='&check;';m++;}else{cw2='&cross;'}
+if(num==2 && ans3.selectedIndex==3){cw3='&check;';m++;}else{cw3='&cross;'}
+if(num==2 && ans4.selectedIndex==1){cw4='&check;';m++;}else{cw4='&cross;'}
+if(num==2 && ans5.selectedIndex==1){cw5='&check;';m++;}else{cw5='&cross;'}
+check1.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br>i.   AD = "+ans1.value+" <span style='color:red'>"+cw1+"</span><br>ii.  ABD&xutri; &equiv; "+ans2.value+" <span style='color:red'>"+cw2+"</span><br>iii. BAD&ang; = "+ans3.value+"  <span style='color:red'>"+cw3+"</span><br>iv.  ABE&ang; = "+ans4.value+"  <span style='color:red'>"+cw4+"</span><br>v.   ADB&ang; = "+ans5.value+"  <span style='color:red'>"+cw5+"</span>";
+
+infbox.innerHTML="";
+
+}
+function ok2(){
+btn.disabled=false;
+but2.style.display='none';
+if(num==3 && ans6.selectedIndex==3){cw6='&check;';m++;}else{cw6='&cross;'}
+if(num==3 && ans7.selectedIndex==2){cw7='&check;';m++;}else{cw7='&cross;'}
+if(num==3 && ans8.selectedIndex==1){cw8='&check;';m++;}else{cw8='&cross;'}
+if(num==3 && ans9.selectedIndex==1){cw9='&check;';m++;}else{cw9='&cross;'}
+if(num==3 && ans10.selectedIndex==3){cw10='&check;';m++;}else{cw10='&cross;'}
+check2.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br>i.   PR = "+ans6.value+" <span style='color:red'>"+cw6+"</span><br>ii.  PSR&xutri; &equiv; "+ans7.value+" <span style='color:red'>"+cw7+"</span><br>iii. PSR&ang;   "+ans8.value+" <span style='color:red'>"+cw8+"</span><br>iv.  SPR&ang; = "+ans9.value+"  <span style='color:red'>"+cw9+"</span><br>v.   PS // "+ans10.value+"  <span style='color:red'>"+cw10+"</span>";
+
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + (m *10)+"%";
+infbox.innerHTML="";
+}
+
+
+
+
+
+function again(){window.location.reload();}
+</script>
+
+
+
+
+</body></html>

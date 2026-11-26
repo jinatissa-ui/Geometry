@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f43">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ජ්‍යාමිතිය">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>ජ්‍යාමිතිය</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --desk-0: #142a2d;
+      --desk-1: #203b3e;
+      --paper: #fffdf7;
+      --ink: #173f43;
+      --teal: #0b6b69;
+      --teal-dark: #084c4b;
+      --gold: #e3b45b;
+      --line: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      color: #f7f3e8;
+      background:
+        radial-gradient(circle at 50% -20%, #34585a 0, transparent 48%),
+        linear-gradient(145deg, var(--desk-1), var(--desk-0));
+      font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    .topbar {
+      width: min(1040px, 100%);
+      min-height: 62px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      overflow: hidden;
+      color: #fffaf0;
+      font-size: clamp(18px, 2.5vw, 25px);
+      font-weight: 700;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: #c5d7d4;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .quiet-btn {
+      min-height: 40px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f7f3e8;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .quiet-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0 18px;
+      perspective: 1800px;
+    }
+
+    .page-card {
+      position: relative;
+      width: min(980px, 100%);
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36), 0 2px 0 rgba(255, 255, 255, 0.16) inset;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .page-card::after {
+      content: "";
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 14px 0 22px -22px rgba(0, 0, 0, 0.7), inset -14px 0 22px -22px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+    }
+
+    .cover-page,
+    .toc-page,
+    .lesson-page {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+    }
+
+    .cover-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #3a2415;
+    }
+
+    .cover-page img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .open-book {
+      position: absolute;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      min-height: 50px;
+      padding: 11px 25px;
+      border: 1px solid #f4d89e;
+      border-radius: 999px;
+      background: linear-gradient(#fff8e8, #ead2a3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+      color: #4a2d16;
+      font-size: 17px;
+      font-weight: 700;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .open-book:hover {
+      background: #fff4d8;
+    }
+
+    .lesson-page {
+      background: #fffdf7;
+    }
+
+    #lessonFrame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fffdf7;
+    }
+
+    .loading {
+      position: absolute;
+      z-index: 30;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #fffdf7;
+      color: var(--ink);
+      font-size: 17px;
+    }
+
+    .loading-ring {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #d8e8e4;
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toc-page {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(16px, 3vw, 30px);
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 100% 0%, #e4f4ef 0, transparent 36%),
+        linear-gradient(135deg, #fffdf7, #f6f0e4);
+    }
+
+    .toc-head {
+      flex: 0 0 auto;
+      text-align: center;
+    }
+
+    .toc-head h2 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 36px);
+      line-height: 1.25;
+    }
+
+    .toc-head p {
+      margin: 7px 0 14px;
+      color: #607d8b;
+      font-size: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: min(560px, 100%);
+      margin: 0 auto;
+    }
+
+    #tocSearch {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid #b7cec8;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #20383b;
+      font-size: 16px;
+      outline: none;
+    }
+
+    #tocSearch:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(11, 107, 105, 0.13);
+    }
+
+    .toc-list-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-top: 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #tocList {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      padding: 0 4px 12px;
+      list-style: none;
+    }
+
+    .toc-item button {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 11px;
+      border: 1px solid #d3e0da;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.78);
+      color: #23484a;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .toc-item button:hover,
+    .toc-item button:focus-visible {
+      border-color: #73a9a2;
+      background: #e8f5f1;
+    }
+
+    .toc-num {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #dcefe9;
+      color: #0b5f5d;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .toc-title {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .empty-result {
+      grid-column: 1 / -1;
+      padding: 30px 10px;
+      color: #607d8b;
+      text-align: center;
+    }
+
+    .bottom-bar {
+      width: min(1040px, 100%);
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 9px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      min-width: 112px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fffaf0;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .nav-btn.primary {
+      border-color: #79b9ae;
+      background: linear-gradient(#16817b, #0b625f);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      background: linear-gradient(#21968d, #0d706b);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .nav-btn img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .install-dialog {
+      width: min(440px, calc(100% - 32px));
+      max-height: calc(100dvh - 40px);
+      padding: 24px;
+      overflow-y: auto;
+      border: 1px solid #b7cec8;
+      border-radius: 18px;
+      background: #fffdf7;
+      color: #173f43;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+    }
+
+    .install-dialog::backdrop {
+      background: rgba(7, 24, 27, 0.7);
+      backdrop-filter: blur(3px);
+    }
+
+    .install-dialog h2 {
+      margin: 0 42px 10px 0;
+      font-size: 23px;
+    }
+
+    .install-dialog p,
+    .install-dialog li {
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .install-dialog ol {
+      margin: 12px 0 20px;
+      padding-left: 22px;
+    }
+
+    .dialog-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 42px;
+      min-width: 42px;
+      height: 42px;
+      min-height: 42px;
+      margin: 0;
+      padding: 0;
+      font-size: 22px;
+    }
+
+    .page-status {
+      min-width: 150px;
+      margin-right: auto;
+      color: #d7e5e1;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .page-status strong {
+      display: block;
+      color: #fffaf0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-spacer {
+      flex: 1 1 auto;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        min-height: 54px;
+        padding: 6px 12px;
+      }
+
+      .brand p { display: none; }
+      .brand h1 { font-size: 18px; }
+
+      .quiet-btn {
+        min-height: 38px;
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .stage { padding: 0 9px; }
+
+      .page-card {
+        border-radius: 13px;
+      }
+
+      .bottom-bar {
+        min-height: 66px;
+        padding: 7px 9px max(9px, env(safe-area-inset-bottom));
+        gap: 6px;
+      }
+
+      .page-status {
+        min-width: 0;
+        margin: 0;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .page-status strong { font-size: 12px; }
+
+      .nav-spacer { display: none; }
+
+      .nav-btn {
+        min-width: 0;
+        min-height: 47px;
+        flex: 0 1 auto;
+        padding: 8px 10px;
+        gap: 5px;
+        font-size: 12px;
+      }
+
+      .nav-btn img { width: 21px; height: 21px; }
+
+      #tocList { grid-template-columns: 1fr; }
+      .toc-title { font-size: 15px; }
+    }
+
+    @media (max-width: 480px) {
+      .top-actions #fullBtn { display: none; }
+
+      .bottom-bar {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr 1fr 1fr;
+        gap: 5px;
+      }
+
+      .page-status {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      .nav-btn {
+        grid-row: 2;
+        width: 100%;
+        padding: 7px 5px;
+        font-size: 11px;
+      }
+
+      #soundBtn {
+        position: absolute;
+        right: 12px;
+        top: 8px;
+        width: 38px;
+        min-height: 38px;
+        padding: 6px;
+        font-size: 0;
+      }
+
+      #soundBtn::after {
+        content: "හඬ";
+        font-size: 11px;
+      }
+
+      .open-book {
+        bottom: 20px;
+        min-height: 46px;
+        padding: 9px 19px;
+        font-size: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loading-ring { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>ජ්‍යාමිතිය </h1>
+      <p>6–11 ශ්‍රේණිවල ගණිතය · ප්‍රායෝගික පාඩම් සහ අභ්‍යාස</p>
+    </div>
+    <div class="top-actions">
+      <button class="quiet-btn" id="installBtn" type="button">ඇප් එක</button>
+      <button class="quiet-btn" id="fullBtn" type="button" >පෙනුම</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="පාඩම් පොත">
+    <div class="page-card" id="pageCard">
+      <section class="cover-page" id="coverPage" aria-label="පොතේ ආවරණය">
+        <img src="images/front.jpg" alt="ජ්‍යාමිතික සිදුවත් බව">
+        <button class="open-book" id="openBook" type="button">පොත විවෘත කරන්න</button>
+      </section>
+
+      <section class="toc-page" id="tocPage" aria-label="පටුන" hidden>
+        <div class="toc-head">
+          <h2>පටුන</h2>
+          <p>අවශ්‍ය පාඩමක් තෝරන්න</p>
+          <div class="search-wrap">
+            <input id="tocSearch" type="search" placeholder="පාඩමක් සොයන්න…" autocomplete="off" aria-label="පාඩම් සොයන්න">
+          </div>
+        </div>
+        <div class="toc-list-wrap">
+          <ol id="tocList"></ol>
+        </div>
+      </section>
+
+      <section class="lesson-page" id="lessonPage" aria-label="පාඩම් පිටුව" hidden>
+        <iframe id="lessonFrame" title="ජ්‍යාමිති පාඩම" loading="eager"></iframe>
+        <div class="loading" id="loadingPage" hidden>
+          <div class="loading-ring" aria-hidden="true"></div>
+          <span>පිටුව යොමු වෙමින්…</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bottom-bar" aria-label="පොතේ බටන">
+    <div class="page-status" aria-live="polite">
+      <strong id="statusTitle">ආවරණය</strong>
+      <span id="statusPage">පොත විවෘත කරන්න</span>
+    </div>
+    <div class="nav-spacer"></div>
+    <button class="nav-btn" id="homeBtn" type="button" aria-label="මුල් ආවරණයට">
+      <span aria-hidden="true">⌂</span><span>මුලට</span>
+    </button>
+    <button class="nav-btn" id="tocBtn" type="button" aria-label="පටුන">
+      <span aria-hidden="true">☰</span><span>පටුන</span>
+    </button>
+    <button class="nav-btn" id="soundBtn" type="button" aria-label="හඬ ක්‍රියාකාරී කරන්න" aria-pressed="true">හඬ</button>
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="ආපසු යන්න" disabled>
+      <img src="images/back.png" alt=""><span>ආපසු</span>
+    </button>
+    <button class="nav-btn primary" id="nextBtn" type="button" aria-label="ඉදිරියට යන්න">
+      <span id="nextLabel">විවෘත කරන්න</span><img src="images/next.png" alt="">
+    </button>
+  </footer>
+
+  <dialog class="install-dialog" id="installDialog" aria-labelledby="installTitle">
+    <button class="dialog-close" id="closeInstall" type="button" aria-label="වසන්න">✕</button>
+    <h2 id="installTitle">ජ්‍යාමිතිය ඇප් එක</h2>
+    <p id="installMessage"></p>
+    <ol id="installSteps"></ol>
+  </dialog>
+
+  <script src="js/pwa.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var lessons = [
+        "සරල රේඛාවක් මත බද්ධ කෝණවල එකතුව",
+        "ප්‍රතිමුඛ කෝණ",
+        "සමාන්තර රේඛා අතර කෝණ",
+        "අනුරූප කෝණ සමානය ⇒ සමාන්තර රේඛා",
+        "ඒකාන්තර කෝණ සමානය ⇒ සමාන්තර රේඛා",
+        "මිත්‍රකෝණ යුගලය ⇒ සමාන්තර රේඛා",
+        "පාද–කෝණ–පාද සමානතාව",
+        "කෝණ–පාද–කෝණ සමානතාව",
+        "පාද–පාද–පාද සමානතාව",
+        "ඍජුකෝණී ත්‍රිකෝණ සමානතාව",
+        "බාහිර කෝණය සහ අභ්‍යන්තර සම්මුඛ කෝණ දෙක",
+        "ත්‍රිකෝණයේ කෝණ තුනේ එකතුව",
+        "බහුඅස්‍රයේ අභ්‍යන්තර කෝණ එකතුව",
+        "බහුඅස්‍රයේ බාහිර කෝණ එකතුව",
+        "සමාන පාද හා සම්මුඛ කෝණ",
+        "සමාන කෝණ හා සම්මුඛ පාද",
+        "සමාන්තරාස්‍රයේ සම්මුඛ පාද හා කෝණ",
+        "සමාන්තරාස්‍රයේ විකර්ණ සමච්ඡේදනය",
+        "සමාන සම්මුඛ පාද ⇒ සමාන්තරාස්‍රය",
+        "සමාන සම්මුඛ කෝණ ⇒ සමාන්තරාස්‍රය",
+        "විකර්ණ සමච්ඡේදනය ⇒ සමාන්තරාස්‍රය",
+        "සමාන හා සමාන්තර පාද යුගලය",
+        "මධ්‍යක රේඛාව හා අඩක් දිග",
+        "මධ්‍යක රේඛාව හා සමච්ඡේදනය",
+        "එකම ආධාරකය මත ඇති වර්ගඵල සමානතාව",
+        "ත්‍රිකෝණයක් සමාන්තරාස්‍රයක් අතර වර්ගඵල අනුපාතය",
+        "සමාන ආධාරක ත්‍රිකෝණවල වර්ගඵල",
+        "සමාන ආධාරක හා එකම ශීර්ෂය",
+        "කර්ණය මත ඇඳි සමචතුරස්‍රය",
+        "සමාන්තර රේඛාවක් පාද දෙක බෙදීම",
+        "බෙදීම ⇒ සමාන්තර රේඛාව",
+        "සමකෝණී ත්‍රිකෝණ හා පාද අනුපාතය",
+        "පාද අනුපාතය ⇒ සමකෝණී ත්‍රිකෝණ",
+        "කේන්ද්‍රය–ජ්‍යාය මධ්‍යක ලක්ෂ්‍ය රේඛාව",
+        "ජ්‍යායට ලම්භකයේ සමච්ඡේදනය",
+        "චාපය මත ආපාතන කෝණ දෙගුණය"
+      ];
+
+      var COVER = 0;
+      var TOC = 1;
+      var FIRST_LESSON = 2;
+      var END = FIRST_LESSON + lessons.length; // page501.html
+      var current = COVER;
+      var animating = false;
+      var soundOn = true;
+
+      var card = document.getElementById("pageCard");
+      var coverPage = document.getElementById("coverPage");
+      var tocPage = document.getElementById("tocPage");
+      var lessonPage = document.getElementById("lessonPage");
+      var frame = document.getElementById("lessonFrame");
+      var loading = document.getElementById("loadingPage");
+      var statusTitle = document.getElementById("statusTitle");
+      var statusPage = document.getElementById("statusPage");
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var nextLabel = document.getElementById("nextLabel");
+      var homeBtn = document.getElementById("homeBtn");
+      var tocBtn = document.getElementById("tocBtn");
+      var soundBtn = document.getElementById("soundBtn");
+      var openBook = document.getElementById("openBook");
+      var fullBtn = document.getElementById("fullBtn");
+      var tocList = document.getElementById("tocList");
+      var tocSearch = document.getElementById("tocSearch");
+
+      try {
+        soundOn = localStorage.getItem("geometry-book-sound") !== "off";
+      } catch (error) {}
+
+      function lessonNumber(index) {
+        return index - FIRST_LESSON + 1;
+      }
+
+      function isLesson(index) {
+        return index >= FIRST_LESSON && index < END;
+      }
+
+      function updateSoundButton() {
+        soundBtn.setAttribute("aria-pressed", String(soundOn));
+        soundBtn.setAttribute("aria-label", soundOn ? "හඬ අක්‍රිය කරන්න" : "හඬ ක්‍රියාකාරී කරන්න");
+        soundBtn.title = soundOn ? "හඬ අක්‍රිය කරන්න" : "හඬ ක්‍රියාකාරී කරන්න";
+        soundBtn.style.opacity = soundOn ? "1" : "0.55";
+      }
+
+      function playFlip() {
+        if (!soundOn) return;
+        try {
+          var audio = new Audio("images/flip.wav");
+          audio.volume = 0.32;
+          var promise = audio.play();
+          if (promise && promise.catch) promise.catch(function () {});
+        } catch (error) {}
+      }
+
+      function render(index) {
+        current = Math.max(COVER, Math.min(END, index));
+        coverPage.hidden = current !== COVER;
+        tocPage.hidden = current !== TOC;
+        lessonPage.hidden = current < FIRST_LESSON;
+
+        if (current >= FIRST_LESSON) {
+          loading.hidden = false;
+          frame.src = current === END ? "pages/page501.html" : "pages/page" + lessonNumber(current) + ".html";
+        }
+
+        prevBtn.disabled = current === COVER;
+        nextBtn.disabled = current === END;
+        homeBtn.disabled = current === COVER;
+        tocBtn.setAttribute("aria-current", current === TOC ? "page" : "false");
+
+        if (current === COVER) {
+          statusTitle.textContent = "ආවරණය";
+          statusPage.textContent = "පොත විවෘත කරන්න";
+          nextLabel.textContent = "විවෘත කරන්න";
+          document.title = "ජ්‍යාමිතික සිදුවත් බව";
+        } else if (current === TOC) {
+          statusTitle.textContent = "පටුන";
+          statusPage.textContent = lessons.length + " පාඩම්";
+          nextLabel.textContent = "පළමු පාඩමය";
+          document.title = "පටුන · ජ්‍යාමිතික සිදුවත් බව";
+        } else if (current === END) {
+          statusTitle.textContent = "අවසාන පිටුව";
+          statusPage.textContent = "පොත අවසන්";
+          nextLabel.textContent = "අවසානය";
+          document.title = "අවසානය · ජ්‍යාමිතික සිදුවත් බව";
+        } else {
+          var number = lessonNumber(current);
+          statusTitle.textContent = lessons[number - 1];
+          statusPage.textContent = "පිටුව " + number + " / " + lessons.length;
+          nextLabel.textContent = "ඉදිරියට";
+          document.title = number + ". " + lessons[number - 1];
+        }
+
+        document.querySelectorAll(".toc-item button").forEach(function (button) {
+          var active = isLesson(current) && Number(button.dataset.page) === lessonNumber(current);
+          button.setAttribute("aria-current", active ? "page" : "false");
+        });
+      }
+
+      function turnTo(index, direction) {
+        if (animating || index === current || index < COVER || index > END) return Promise.resolve();
+        animating = true;
+        playFlip();
+        card.style.transformOrigin = direction > 0 ? "left center" : "right center";
+
+        if (!card.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          render(index);
+          animating = false;
+          return Promise.resolve();
+        }
+
+        var outAngle = direction > 0 ? -88 : 88;
+        var inAngle = direction > 0 ? 88 : -88;
+        var outgoing = card.animate([
+          { transform: "perspective(1800px) rotateY(0deg)", opacity: 1 },
+          { transform: "perspective(1800px) rotateY(" + outAngle + "deg)", opacity: 0.28 }
+        ], { duration: 210, easing: "ease-in", fill: "forwards" });
+
+        return outgoing.finished.then(function () {
+          render(index);
+          card.style.transformOrigin = direction > 0 ? "right center" : "left center";
+          var incoming = card.animate([
+            { transform: "perspective(1800px) rotateY(" + inAngle + "deg)", opacity: 0.28 },
+            { transform: "perspective(1800px) rotateY(0deg)", opacity: 1 }
+          ], { duration: 290, easing: "ease-out", fill: "forwards" });
+          return incoming.finished;
+        }).then(function () {
+          card.getAnimations().forEach(function (animation) { animation.cancel(); });
+          card.style.transformOrigin = "center center";
+          animating = false;
+        }).catch(function () {
+          render(index);
+          card.getAnimations().forEach(function (animation) { animation.cancel(); });
+          animating = false;
+        });
+      }
+
+      function goNext() {
+        turnTo(current + 1, 1);
+      }
+
+      function goPrev() {
+        turnTo(current - 1, -1);
+      }
+
+      function buildToc() {
+        lessons.forEach(function (title, index) {
+          var item = document.createElement("li");
+          item.className = "toc-item";
+          var button = document.createElement("button");
+          button.type = "button";
+          button.dataset.page = String(index + 1);
+          button.innerHTML = '<span class="toc-num">' + (index + 1) + '</span><span class="toc-title"></span>';
+          button.querySelector(".toc-title").textContent = title;
+          button.addEventListener("click", function () {
+            turnTo(FIRST_LESSON + index, 1);
+          });
+          item.appendChild(button);
+          tocList.appendChild(item);
+        });
+      }
+
+      function filterToc() {
+        var query = tocSearch.value.trim().toLocaleLowerCase("si");
+        var visible = 0;
+        document.querySelectorAll(".toc-item").forEach(function (item) {
+          var match = item.textContent.toLocaleLowerCase("si").includes(query);
+          item.hidden = !match;
+          if (match) visible++;
+        });
+        var old = tocList.querySelector(".empty-result");
+        if (old) old.remove();
+        if (!visible) {
+          var empty = document.createElement("li");
+          empty.className = "empty-result";
+          empty.textContent = "ගැළපෙන පාඩමක් හමු නොවීය.";
+          tocList.appendChild(empty);
+        }
+      }
+
+      nextBtn.addEventListener("click", goNext);
+      prevBtn.addEventListener("click", goPrev);
+      homeBtn.addEventListener("click", function () { turnTo(COVER, -1); });
+      tocBtn.addEventListener("click", function () { turnTo(TOC, current > TOC ? -1 : 1); });
+      openBook.addEventListener("click", function () { turnTo(TOC, 1); });
+      tocSearch.addEventListener("input", filterToc);
+
+      soundBtn.addEventListener("click", function () {
+        soundOn = !soundOn;
+        try { localStorage.setItem("geometry-book-sound", soundOn ? "on" : "off"); } catch (error) {}
+        updateSoundButton();
+        if (soundOn) playFlip();
+      });
+
+      frame.addEventListener("load", function () {
+        loading.hidden = true;
+      });
+
+      window.addEventListener("message", function (event) {
+        if (!event.data || event.data.type !== "geometry-book-swipe") return;
+        if (event.data.direction === "next") goNext();
+        if (event.data.direction === "prev") goPrev();
+      });
+
+      document.addEventListener("keydown", function (event) {
+        var tag = event.target.tagName;
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (event.key === "ArrowRight") { event.preventDefault(); goNext(); }
+        if (event.key === "ArrowLeft") { event.preventDefault(); goPrev(); }
+        if (event.key === "Home") { event.preventDefault(); turnTo(COVER, -1); }
+        if (event.key === "Escape" && current !== COVER) turnTo(COVER, -1);
+      });
+
+      fullBtn.addEventListener("click", function () {
+        if (!document.fullscreenEnabled) return;
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(function () {});
+        } else {
+          document.documentElement.requestFullscreen().catch(function () {});
+        }
+      });
+
+      if (!document.fullscreenEnabled) fullBtn.hidden = true;
+
+      buildToc();
+      updateSoundButton();
+      render(COVER);
+    })();
+  </script>
+</body>
+</html>

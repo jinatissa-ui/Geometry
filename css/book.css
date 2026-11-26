@@ -1,0 +1,349 @@
+/* Shared responsive styling for every geometry lesson page. */
+:root {
+  color-scheme: light;
+  --book-ink: #263238;
+  --book-muted: #607d8b;
+  --book-paper: #fffdf7;
+  --book-line: #d7cbb5;
+  --book-accent: #0b6b69;
+  --book-accent-dark: #084c4b;
+  --book-soft: #e8f5f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: #e9e2d5;
+}
+
+body {
+  margin: 0 !important;
+  padding: 18px !important;
+  max-width: 100%;
+  overflow-x: hidden;
+  color: var(--book-ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 34%),
+    linear-gradient(135deg, #f4efe5, #e8dfd0);
+  font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+body > table[width="890px"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+body > table[width="890px"] > tbody > tr > td {
+  vertical-align: top;
+  padding: 0 8px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #173f43;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+h3.sty1,
+.sty1 {
+  margin: 0 0 14px;
+  padding: 13px 16px;
+  border: 1px solid #c7dedb;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e7f7f4, #f8fcfa);
+  box-shadow: 0 4px 12px rgba(39, 79, 82, 0.08);
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 700;
+  text-align: center;
+}
+
+p,
+ul,
+ol {
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: "Noto Sans Sinhala", "Nirmala UI", "Iskoola Pota", Arial, sans-serif;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  width: auto !important;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 3px;
+  padding: 8px 14px;
+  border: 1px solid #aac9c5;
+  border-radius: 10px;
+  background: linear-gradient(#ffffff, #edf7f5);
+  box-shadow: 0 2px 5px rgba(20, 70, 70, 0.1);
+  color: #164c4d;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--book-accent);
+  background: #e1f3f0;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #e0a528;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+input,
+select,
+textarea {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 9px;
+  border: 1px solid #9fb8b4;
+  border-radius: 8px;
+  background: #f2fff8;
+  color: #1f3437;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+input[type="text"],
+input:not([type]),
+input[type="number"] {
+  width: 78px !important;
+  text-align: center;
+}
+
+select {
+  max-width: 100%;
+}
+
+table:not(body > table[width="890px"]) {
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  overflow-wrap: anywhere;
+}
+
+.table-scroll {
+  max-width: 100%;
+  margin: 10px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll table {
+  max-width: none !important;
+}
+
+.book-svg {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  margin: 0 auto;
+  border: 1px solid #d9e4df;
+  border-radius: 12px;
+  background: #fffef9;
+  box-shadow: 0 3px 10px rgba(44, 62, 65, 0.06);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.book-svg.book-drag {
+  touch-action: none;
+}
+
+.book-figure {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  overflow: visible;
+}
+
+.book-figure .book-svg {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Polygon demonstrations expand with their wrapped Sinhala explanations. */
+div#box1,
+div#box2 {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+foreignObject {
+  overflow: visible;
+}
+
+foreignObject button {
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 16px;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.end-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.end-page img {
+  max-height: 34vh;
+  object-fit: contain;
+}
+
+@media (min-width: 901px) {
+  body {
+    padding: 22px !important;
+  }
+
+  body > table[width="890px"] > tbody > tr > td:first-child {
+    width: 56%;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 12px !important;
+    font-size: 16px;
+  }
+
+  body > table[width="890px"],
+  body > table[width="890px"] > tbody,
+  body > table[width="890px"] > tbody > tr {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  body > table[width="890px"] > tbody > tr > td {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  body > table[width="890px"] > tbody > tr > td + td {
+    margin-top: 12px;
+  }
+
+  .book-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .book-actions button {
+    flex: 1 1 120px;
+    min-width: 108px;
+  }
+
+  .book-svg {
+    border-radius: 10px;
+  }
+
+  h3.sty1,
+  .sty1 {
+    padding: 11px 12px;
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 9px !important;
+  }
+
+  button {
+    min-height: 46px;
+    padding: 9px 12px;
+  }
+
+  input,
+  select,
+  textarea {
+    min-height: 46px;
+  }
+
+  foreignObject button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,458 @@
+﻿
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' >
+<style type="text/css">
+
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+   <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>9. ත්‍රිකෝණයක පාදයක් දික් කිරීමෙන් සෑදෙන බාහිර කෝණය එහි අභ්‍යන්තර සම්මුඛ කෝණ දෙකේ එකතුවට සමාන වේ.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top'>
+<div style='width:500px;height:470px;' onmousemove='test(event)' >
+<svg width=500px height=470px  onmouseup='ups()' style=''>
+<text x=0 y=12 style='font-size:16px' id='help'>C ලක්ෂ්‍යය ඇදයාමෙන් වෙනස්කර(drag) , ලැබෙන කෝණ අගයන් දෙස බලන්න.</text>
+<g id='layer1'>
+<script>
+
+</script>
+
+</g> 
+
+<g id='les1' style='display:none1'>
+
+<path d="M70,400 A10 10 0 0 1 130,400" fill='none' stroke='black' id='ang'/>
+<rect x=0px y=0px width=0px height=0px stroke='none' fill='white' id='cover' transform='rotate(30 100 400)'/>
+
+
+
+<path d="M150,300 163,290 165,305" id="arrow"  stroke='blue' fill='none' />
+<path d="M350,300 363,290 365,305" id="arrow2"  stroke='#bbb' fill='none' />
+
+<line x1=100px y1=400px x2=450px y2=400px stroke='blue' id="ln" />
+
+<line x2=100px y2=400px x1=250px y1=140px stroke='blue' id="ln2"/>
+<line x2=300px y2=400px x1=250px y1=140px stroke='blue' id="ln3"/>
+
+<line x2=300px y2=400px x1=450px y1=140px stroke='#bbb' id="ln4"/>
+
+
+<text x=80px y=420px >A</text>
+
+<text x=310px y=420px >B</text>
+<text x=250px y=130px id='cp'>C</text>
+<text x=450px y=420px id=''>D</text>
+<text x=430px y=140px id='ep'>E</text>
+
+<text x=130px y=390px id='txt' fill='red'></text>
+
+<text x=260px y=390px id='txt2' fill='blue'></text>
+
+<text x=370px y=350px id='txt3' fill='gray'></text>
+
+<text x=330px y=390px id='txt4' fill='red'></text>
+<text x=245px y=180px id='txt5' fill='red'></text>
+
+<circle cx=250px cy=140px r=4px id='circ' stroke='red' onmousedown='down()' onmouseup='up()' style='cursor:pointer'/>
+<circle cx=100px cy=400px r=3px />
+<circle cx=300px cy=400px r=3px />
+</g>
+
+<g id='les2' style='display:none'>
+<text x=20 y=20 >1).</text>
+
+<line x1=80 y1=170 x2=220 y2=25 stroke='black' />
+<line x1=0 y1=170 x2=430 y2=170 stroke='black' />
+<line x1=300 y1=170 x2=220 y2=25 stroke='black' />
+<line x1=200 y1=170 x2=220 y2=25 stroke='black' />
+
+<text x=200 y=20 >A</text>
+<text x=0 y=185 >E</text>
+<text x=80 y=185 >B</text>
+<text x=200 y=185 >D</text>
+<text x=300 y=185 >C</text>
+<text x=430 y=185 >F</text>
+<text x=80 y=220 >BAD&ang; = 30&deg; ,   DAC&ang; = 40&deg; , ABD&ang; = 50&deg;</text>
+
+
+
+</g> 
+<g id='les3' style='display:none'>
+<text x=20 y=250 >2).</text>
+
+<line x1=100 y1=250 x2=50 y2=400 stroke='black' />
+<line x1=50 y1=400 x2=400 y2=400 stroke='black' />
+<line x1=100 y1=250 x2=350 y2=270 stroke='black' />
+<line x1=350 y1=270 x2=300 y2=400 stroke='black' />
+<line x1=100 y1=250 x2=300 y2=400 stroke='black' />
+
+<line x1=50 y1=400 x2=350 y2=270 stroke='black' />
+<text x=30 y=415 >P</text>
+<text x=310 y=415 >Q</text>
+<text x=410 y=415 >O</text>
+<text x=360 y=245 >R</text>
+<text x=85 y=245 >S</text>
+<text x=190 y=355 >T</text>
+<circle cx=208 cy=331 r=2 fill='black' />
+
+<text x=50 y=445 >PQRS චතුරස්‍රයේ  PQ පාදය  O දක්වා දික් කර ඇත.</text>
+</g> 
+
+<script>
+var p="";var q=0; var r=0;var s=0;
+var q2=0; var r2=0;var s2=0;
+
+function ups(){p=0;;}
+
+function down(){p=1;  }
+function up(){p=0;  }
+
+
+
+var a1x=250; var a1y=140;
+var n=0;
+function test(event){
+n++;
+if(p==1){
+var point=bookPoint(event); a1x=point.x; a1y=point.y;
+circ.setAttribute('cx',a1x);
+circ.setAttribute('cy',a1y);
+
+cp.setAttribute("x",a1x);
+cp.setAttribute("y",a1y-10);
+
+
+ep.setAttribute("x",a1x+180);
+ep.setAttribute("y",a1y+10);
+
+
+
+
+ln2.setAttribute("x1",a1x);
+ln2.setAttribute("y1",a1y);
+ln4.setAttribute("x1",a1x+200);
+ln4.setAttribute("y1",a1y);
+
+ln3.setAttribute("x1",a1x);
+ln3.setAttribute("y1",a1y);
+//txt3.setAttribute("x",300+(alx/200));
+//txt3.style.top=(a1y+125)+"px";
+
+//txt4.style.left=(a1x+60)+"px";
+//txt4.style.top=(a1y+110)+"px";
+
+
+
+//ln4.setAttribute("x1",a1x-100);
+//ln4.setAttribute("y1",a1y);
+//ln4.setAttribute("x2",a1x+100);
+//ln4.setAttribute("y2",a1y);
+
+
+
+q=400-(a1y);
+r=(a1x)-100;
+q2=400-(a1y);
+r2=300-(a1x);
+
+s=eval((Math.atan(q/r)*(180/(3.14159265358979))).toFixed(0));
+s2=eval((Math.atan(q2/r2)*(180/(3.14159265358979))).toFixed(0));
+
+
+
+if(s<0){s=180+s}if(s2<0){s2=180+s2}
+
+
+cover.setAttribute("transform","rotate("+ (90-s) +" 100 400)");
+var tx3=300;
+txt5.setAttribute('y',a1y+60);
+if(s>90){
+txt5.setAttribute('x',a1x+20);
+tx3=eval(tx3)+10}
+else if(s>80){
+txt5.setAttribute('x',a1x-5); 
+tx3=eval(tx3)+10
+}
+else if(s>70){
+txt5.setAttribute('x',a1x-10);
+tx3=eval(tx3)+5
+}
+else if(s>50)
+{txt5.setAttribute('x',a1x-15);
+tx3=eval(tx3)+15
+}
+else if(s>40){
+txt5.setAttribute('x',a1x-30);
+tx3=eval(tx3)+35;
+}
+else if(s>30){
+txt5.setAttribute('x',a1x-65);
+tx3=eval(tx3)+45;
+}
+else if(s>20){
+txt5.setAttribute('x',a1x-75);
+tx3=eval(tx3)+55;
+}
+else{
+txt5.setAttribute('x',a1x-10);
+tx3=eval(tx3)+15;
+}
+
+
+
+
+//if(s>=80){txt3.setAttribute('x',a1x+220);}
+//else if(s<=50){txt3.setAttribute('x',a1x-30);}
+//else{txt3.setAttribute('x',n);}
+txt3.setAttribute('x',tx3);
+if(a1y>300){
+p=0;
+a1y=290;
+ln2.setAttribute("y1",a1y);
+ln3.setAttribute("y1",a1y);
+ln4.setAttribute("y1",a1y);
+//ln4.setAttribute("y2",a1y);
+
+
+}else{
+
+g1.setAttribute("transform","rotate(0 0 0)");
+g1.setAttribute("transform","translate(0 -80)");
+
+
+
+txt.innerHTML= s + "&deg;";
+//txt2.innerHTML= (s2) + "&deg;";
+txt3.innerHTML= (180-s2)-s + "&deg; + "+s+"&deg;";
+txt4.innerHTML= (180-s2) + "&deg;";
+txt5.innerHTML= (180-s2)-s  + "&deg;";
+
+arrow.setAttribute("transform","rotate("+(60-s)+",100,400)");
+arrow2.setAttribute("transform","rotate("+(60-s)+",300,400)");
+
+inf.innerHTML=" ABC ත්‍රිකෝණයකි. ACට සමාන්තරව  &lt;/br &gt; B හරහා  BE ඇඳ ඇත.   &lt;/br &gt; BAC&ang; = DBE&lt;span &gt;&ang; (අනුරූප කෝණ) &lt;/br &gt; ACB&ang; = CBE&ang; (ඒකාන්තර කෝණ) &lt;/br &gt; &lt;/br &gt; DBE&ang; + CBE&ang; = BAC&ang; + ACB&ang;&lt;/br &gt;        "+(180-s2)+"&deg; =  "+s+"&deg;  + "+ ((180-s2)-s)+"&deg;&lt;/br &gt;    &therefore; CBD&ang;   = BAC&ang; + ACB&ang;&lt;/br &gt; ______________ &lt;/br &gt; බාහිර කෝණය &lt;/br &gt; අභ්‍යන්තර සම්මුඛ කෝණ දෙකේ &lt;/br &gt; එකතුවට සමානය.";
+
+}
+
+
+}else{
+circ.setAttribute('cx',a1x);
+circ.setAttribute('cy',a1y);
+
+}
+
+
+
+
+}
+
+
+
+</script> 
+
+<g id="g1" transform="translate(0 -80)" style='display:none'>
+<script>
+var a="";
+for(i=0;i<190; i=i+10){
+a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",200);
+a.setAttribute("y1",330);
+a.setAttribute("x2",94);
+a.setAttribute("y2",330);
+a.setAttribute("stroke","gray");
+a.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(a);
+}
+var b="";
+for(i=0;i<180; i=i+5){
+b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",70);
+b.setAttribute("y1",330);
+b.setAttribute("x2",54);
+b.setAttribute("y2",330);
+b.setAttribute("stroke","gray");
+b.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(b);
+}
+var c="";
+for(i=0;i<180; i=i+1){
+c=document.createElementNS('http://www.w3.org/2000/svg','line');
+c.setAttribute("x1",60);
+c.setAttribute("y1",330);
+c.setAttribute("x2",54);
+c.setAttribute("y2",330);
+c.setAttribute("stroke","gray");
+c.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(c);
+}
+</script>
+<path d="M50 330 A30,30 0 1,1 450,330Z "  style='stroke:gray;fill:none'/>
+<defs>
+<path d="M80 330 A30,30 0 1,1 420,330Z " id="tp" />
+</defs>
+
+<text x="0px" y="0px" style="font-size:12px">
+      <textPath xlink:href="#tp" >
+      &nbsp &nbsp &nbsp 170 &nbsp &nbsp 160 &nbsp &nbsp 150 &nbsp &nbsp140&nbsp &nbsp130&nbsp&nbsp 120&nbsp&nbsp 110&nbsp &nbsp 100 &nbsp &nbsp 090 &nbsp&nbsp 080&nbsp  &nbsp 070&nbsp &nbsp 060&nbsp &nbsp 050 &nbsp  &nbsp040&nbsp &nbsp  030&nbsp  &nbsp 020&nbsp&nbsp 010
+     
+ </textPath>
+    </text>
+
+<def><path d="M95 330 A30,30 0 1,1 405,330Z " id="tp2" style='stroke:gray;fill:none'/></def>
+<text x="0" y="0" style="font-size:12px">
+      <textPath xlink:href="#tp2" >
+     &nbsp  &nbsp &nbsp 010&nbsp &nbsp020 &nbsp &nbsp030 &nbsp&nbsp040&nbsp&nbsp050&nbsp &nbsp 060&nbsp&nbsp070&nbsp &nbsp080 &nbsp&nbsp090 &nbsp &nbsp100 &nbsp&nbsp110&nbsp &nbsp120 &nbsp &nbsp130 &nbsp&nbsp140&nbsp 150&nbsp &nbsp160&nbsp&nbsp170
+     
+ </textPath>
+    </text>
+
+
+
+<path d="M200 330 A30,30 0 1,1 300,330Z "  style='stroke:gray;fill:none'/>
+<line x1=250 y1=330 x2=250 y2=280 style='stroke:gray;fill:none' />
+</g>
+
+</svg>
+</div>
+</td><td style='vertical-align:top;'><div  style='font-size:16px;' class="" id="mark">
+</div>
+<pre id="inf" style='font-size:16px;'></pre>
+
+<pre  style='font-size:16px;' class=""  id="infbox"></pre>
+<button onclick="ok1()" style="display:none" class='' id="but1">හරි වැරදි</button>
+<button onclick="ok2()" style="display:none" class='' id="but2">හරි වැරදි</button>
+
+<pre id='check1' style='font-size:16px;'></pre>
+<pre id='check2' style='font-size:16px;'></pre>
+</td></tr>
+<tr><td colspan=2>
+
+
+
+
+<button onclick="check(this)"   class=''  id="btn2">මනින්න</button>
+<button onclick="ex()"   class=''  id="btn">අභ්‍යාස</button>
+<button onclick="again()"   >නැවත</button>
+</td></tr>
+
+</table>
+<script>
+var dis=0;
+function check(me){
+dis++;
+if(dis>2){dis=0}
+if(dis==1){
+
+g1.style.display='block';
+g1.setAttribute("transform","rotate(0 0 0)");
+g1.setAttribute("transform","translate(-150 70)");
+me.innerHTML="මනින්න";
+
+}
+else if(dis==2){
+g1.style.display='block';
+g1.setAttribute("transform","rotate(0 0 0)");
+g1.setAttribute("transform","translate(50 70)");
+me.innerHTML="තබන්න";
+}
+
+
+else{
+g1.style.display='none';
+me.innerHTML="මනින්න";
+}
+}
+var boc;
+var num=1; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+g1.style.display='none';
+inf.innerHTML="";
+help.style.display='none'; 
+btn2.style.display='none'; 
+btn.disabled=true;
+num++;
+
+les1.style.display='none';
+
+if(num==2){
+les1.style.display='none';
+les2.style.display='block';
+but1.style.display='block';
+btn.innerHTML="අභ්‍යාස 2 "
+infbox.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br><br>i.   ADC&ang; = <input type='text' id='ans1' /><br><br>ii.  ACF&ang; = <input type='text' id='ans2' /><br><br>iii. ACD&ang; = <input type='text' id='ans3' /><br><br>iv.  ADB&ang; = <input type='text' id='ans4' /><br><br>v.   ABE&ang; = <input type='text' id='ans5' /><br>";
+
+
+}
+if(num==3){
+inf.innerHTML="";
+les3.style.display='block';
+but2.style.display='block';
+but1.style.display='none';
+btn.style.display='none';
+infbox.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br><br>i.   PRQ&ang; + QPR&ang; = <select id='ans6'><option>?</option><option>PTQ&ang;</option><option>PQR&ang;</option><option>OQR&ang;</option></select><br><br>ii.  RST&ang; + SRT&ang; = <select id='ans7'><option>?</option><option>STR&ang; </option><option>STP&ang;</option><option>PST&ang;</option></select><br><br>iii. STR&ang; = <select id='ans8'><option>?</option><option>QRT&ang; + RQT&ang;</option><option>TSR&ang; + TRS&ang;</option><option>RTQ&ang; + RQT&ang;</option></select><br><br>iv.  PTS&ang; = <select id='ans9'><option>?</option><option>RPQ&ang; + PQS&ang;</option><option>SQR&ang; + QRP&ang;</option><option>PST&ang; + SPT&ang;</option></select><br><br>v.   PST&ang; + SPQ&ang; =  <select id='ans10'><option>?</option><option>STR&ang;</option><option>RQO&ang;</option><option>TQO&ang;</option></select>";
+
+
+}
+
+
+}
+
+
+var ans=0;var cw1,cw2,cw3,cw4,cw5,cw6,cw7,cw8,cw9,cw10;
+function ok1(){
+btn.disabled=false;
+but1.style.display='none';
+if(num==2 && ans1.value==80){cw1='&check;';m++;}else{cw1='&cross;'}
+if(num==2 && ans2.value==120){cw2='&check;';m++;}else{cw2='&cross;'}
+if(num==2 && ans3.value==60){cw3='&check;';m++;}else{cw3='&cross;'}
+if(num==2 && ans4.value==100){cw4='&check;';m++;}else{cw4='&cross;'}
+if(num==2 && ans5.value==130){cw5='&check;';m++;}else{cw5='&cross;'}
+check1.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br>i.   ADC&ang; = "+ans1.value+"&deg; <span style='color:red'>"+cw1+"</span><br>ii.  ACF&ang; = "+ans2.value+"&deg; <span style='color:red'>"+cw2+"</span><br>iii. ACD&ang; = "+ans3.value+"&deg;  <span style='color:red'>"+cw3+"</span><br>iv.  ADB&ang; = "+ans4.value+"&deg;  <span style='color:red'>"+cw4+"</span><br>v.   ABE&ang; = "+ans5.value+"&deg;  <span style='color:red'>"+cw5+"</span>";
+
+infbox.innerHTML="";
+
+}
+function ok2(){
+btn.disabled=false;
+but2.style.display='none';
+if(num==3 && ans6.selectedIndex==3){cw6='&check;';m++;}else{cw6='&cross;'}
+if(num==3 && ans7.selectedIndex==2){cw7='&check;';m++;}else{cw7='&cross;'}
+if(num==3 && ans8.selectedIndex==1){cw8='&check;';m++;}else{cw8='&cross;'}
+if(num==3 && ans9.selectedIndex==1){cw9='&check;';m++;}else{cw9='&cross;'}
+if(num==3 && ans10.selectedIndex==3){cw10='&check;';m++;}else{cw10='&cross;'}
+check2.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br>i.   PRQ&ang; + QPR&ang; = "+ans6.value+" <span style='color:red'>"+cw6+"</span><br>ii.  RST&ang; + SRT&ang; = "+ans7.value+" <span style='color:red'>"+cw7+"</span><br>iii. STR&ang; = "+ans8.value+" <span style='color:red'>"+cw8+"</span><br>iv.  PTS&ang; = "+ans9.value+"  <span style='color:red'>"+cw9+"</span><br>v.   PST&ang; + SPQ&ang; = "+ans10.value+"  <span style='color:red'>"+cw10+"</span>";
+
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + (m *10)+"%";
+infbox.innerHTML="";
+}
+
+
+function again(){window.location.reload();}
+</script>
+</body></html>

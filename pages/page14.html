@@ -1,0 +1,176 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' onload='lod()' >
+<style>
+
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>11.  ii. පාද  <i>n</i> ඇති බහුඅස්‍රයක බාහිර කෝණ එකතුව 360&deg;  වේ.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top' width='500px' height='450px'>
+  
+ 
+<div  style='height:380px' id='box1'>
+<img     id='pbox'  src="../images/poli/ba1.png"  />
+<br><span id='politext'>
+ත්‍රිකෝණ 4 හි කෝණ එකතුව = 180 &times; 4 <br>
+<i>p</i>&deg;+<i>q</i>&deg;+<i>r</i>&deg;+<i>s</i>&deg; = 180 &times; 2 (ලක්ෂයක් වටා කෝණය  360&deg;)<br>
+<i>a</i>&deg;+<i>b</i>&deg;+<i>c</i>&deg;+<i>d</i>&deg;+<i>e</i>&deg;+<i>f</i>&deg;+<i>g</i>&deg;+<i>h</i>&deg; = (180 &times; 4) -  (180 &times; 2)<br>&therefore; අභ්‍යන්තර කෝණ එකතුව =  (180 &times; 2)
+ </span>
+<br><br>
+      <button onclick='pol1()' style='width:80px' id='bt1' >ත්‍රිකෝණය</button>
+  
+      <button onclick='pol2()' style='width:80px' id='bt2' >චතුරස්‍රය</button>
+  
+      <button onclick='pol3()' style='width:80px' id='bt3' >පංචාස්‍රය</button>
+  
+      
+
+
+</div>
+
+
+
+     
+
+
+</td><td style='vertical-align:top;'><div  style='font-size:16px;text-align:center' class="" id="mark">
+</div>
+<pre id="inf" style='font-size:18px;'></pre>
+
+<pre style='font-size:16px;' class=""  id="infbox"></pre>
+<button onclick="ok1()" style="display:none" class='' id="but1">හරි වැරදි</button>
+
+
+
+</td></tr>
+<tr><td colspan=2>
+
+
+<button onclick="ex()"   class=''  id="btn" >අභ්‍යාස 1</button>
+
+<button onclick="again()"   >නැවත</button>
+
+</td></tr>
+
+</table>
+
+
+<script>
+function lod(){pol1();}
+
+function pol1(){
+inf.innerHTML="<b>ත්‍රිකෝණය</b><br><br>පාද ගණන       <i>3</i> වූ <br>බහුඅස්‍රයේ බාහිර කෝණ එකතුව  <br>       = (180&deg;&times;3)-(180&deg;&times;1) <br>       = 180&deg;&times;2 <br>       = 360&deg;<br><br><br>පාද ගණන       n වූ  <br>බහුඅස්‍රයේ බාහිර කෝණ එකතුව <br>       = 180&deg; &times; <i>n</i> - 180&deg;&times;(<i>n</i>-2)<br>       = 180&deg;<i>n</i> - 180&deg;<i>n</i> + 360&deg; <br>       = <u>360&deg;</u><br>";
+
+pbox.src="../images/poli/ba1.png";
+
+politext.innerHTML="<i>a</i>&deg;+<i>b</i>&deg;+<i>c</i>&deg;+<i>p</i>&deg;+<i>q</i>&deg;+<i>r</i>&deg; = 180 &times; 3 (සරල කෝණ 3කි) <br><i>a</i>&deg;+<i>b</i>&deg;+<i>c</i>&deg; = 180&deg;  (ත්‍රිකෝණයේ  අභ්‍යන්තර කෝණ  )<br><i>p</i>&deg;+<i>q</i>&deg;+<i>r</i>&deg; = (180 &times; 3) - 180<br>&therefore; බාහිර කෝණ එකතුව =  180 &times; 2 = 360&deg;";
+
+}
+function pol2(){
+inf.innerHTML="<b>චතුරස්‍රය</b><br><br>පාද ගණන       <i>4</i> වූ <br>බහුඅස්‍රයේ බාහිර කෝණ එකතුව  <br>       = (180&deg;&times;4)-(180&deg;&times;2) <br>       = 180&deg;&times;2 <br>       = 360&deg;<br><br><br>පාද ගණන       n වූ  <br>බහුඅස්‍රයේ බාහිර කෝණ එකතුව <br>       = 180&deg; &times; <i>n</i> - 180&deg;&times;(<i>n</i>-2)<br>       = 180&deg;<i>n</i> - 180&deg;<i>n</i> + 360&deg; <br>       = <u>360&deg;</u><br>";
+
+pbox.src="../images/poli/ba2.png";
+
+politext.innerHTML="<i>a</i>&deg;+<i>b</i>&deg;+<i>c</i>&deg;+<i>d</i>&deg;+<i>p</i>&deg;+<i>q</i>&deg;+<i>r</i>&deg;+<i>s</i>&deg; = 180 &times; 4 (සරල කෝණ 4කි) <br><i>a</i>&deg;+<i>b</i>&deg;+<i>c</i>&deg;+<i>d</i>&deg; = (180 &times; 2)  (චතුරස්‍රයේ  අභ්‍යන්තර කෝණ  )<br><i>p</i>&deg;+<i>q</i>&deg;+<i>r</i>&deg;+<i>s</i>&deg; = (180 &times; 4) - (180 &times; 2)<br>&therefore; බාහිර කෝණ එකතුව =  180 &times; 2 = 360&deg;";
+ 
+
+}
+
+
+
+function pol3(){
+inf.innerHTML="<b>පංචාස්‍රය</b><br><br>පාද ගණන       <i>5</i> වූ <br>බහුඅස්‍රයේ බාහිර කෝණ එකතුව  <br>       = (180&deg;&times;5)-(180&deg;&times;3) <br>       = 180&deg;&times;2 <br>       = 360&deg;<br><br><br>පාද ගණන       n වූ  <br>බහුඅස්‍රයේ බාහිර කෝණ එකතුව <br>       = 180&deg; &times; <i>n</i> - 180&deg;&times;(<i>n</i>-2)<br>       = 180&deg;<i>n</i> - 180&deg;<i>n</i> + 360&deg; <br>       = <u>360&deg;</u><br>";
+
+pbox.src="../images/poli/ba3.png";
+
+politext.innerHTML="<i>a</i>&deg;+<i>b</i>&deg;+<i>c</i>&deg;+<i>d</i>&deg;+<i>e</i>&deg;+<i>p</i>&deg;+<i>q</i>&deg;+<i>r</i>&deg;+<i>s</i>&deg;+<i>t</i>&deg; = 180 &times; 5 (සරල කෝණ 5කි) <br><i>a</i>&deg;+<i>b</i>&deg;+<i>c</i>&deg;+<i>d</i>&deg;+<i>e</i>&deg; = (180 &times; 3)  (පංචාස්‍රයේ  අභ්‍යන්තර කෝණ  )<br><i>p</i>&deg;+<i>q</i>&deg;+<i>r</i>&deg;+<i>s</i>&deg;+<i>t</i>&deg; = (180 &times; 5) - (180 &times; 3)<br>&therefore; බාහිර කෝණ එකතුව =  180 &times; 2 = 360&deg;";
+ 
+
+}
+
+
+//--------------------2
+ 
+
+
+var boc;
+var num=1; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+inf.innerHTML="";
+politext.innerHTML="";
+bt1.style.display='none'; 
+bt2.style.display='none'; 
+bt3.style.display='none'; 
+but1.style.display='block'; 
+num++;
+
+pbox.src="../images/poli/ba4.png";
+politext.innerHTML="1). ABCDE පංචාස්‍රයේ  CD  පාදය  F දක්වා දික් කර ඇත. <br><br>2). බහු අස්‍රයක අභ්‍යන්තර කෝණ එකතුව  1440&deg;නම් එහි පාද ගණන සොයන්න. <br><br>3). සවිධි අෂ්ඨාස්‍රයක බාහිර කෝණයක අගය සහ  අභ්‍යන්තර කෝණයක අගය සොයන්න.";
+
+inf.innerHTML="1). i. EDF&ang; = <input type='text' id='ans1' /><span id='cw1' style='color:red' ></span><br>   ii. BCD&ang; = <input type='text' id='ans2' /><span id='cw2' style='color:red' ></span><br>  iii. BAE&ang; = <input type='text' id='ans3' /><span id='cw3' style='color:red' ></span><br>   iv. CBE&ang; = <input type='text' id='ans4' /><span id='cw4' style='color:red' ></span><br>    v. AED&ang; = <input type='text' id='ans5' /><span id='cw5' style='color:red' ></span><br>   vi. සමාන්තර පාද දෙකකි.   <br>       <select id='ans6'><option>?</option><option>AE // CD</option><option>CB // DE</option><option>BA // CD</option></select><span id='cw6' style='color:red' ></span><br>  vii. සමාන්තරවන්නේ ඇයි?.   <br>       <select id='ans7'><option>?</option><option>මිත්‍ර කෝණ පරිපූරකයි.</option><option>අනුරූප කෝණ සමවීමය.</option><option>එකාන්තර කෝණ සමවීමය.</option></select><span id='cw7' style='color:red' ></span><br><br>2). පාද ගණන = <input type='text' id='ans8' /><span id='cw8' style='color:red' ></span><br><br>3). i. බාහිර කෝණයක් <br>             = <input type='text' id='ans9' /><span id='cw9' style='color:red' ></span><br>   ii. අභ්‍යන්තර කෝණයක් <br>             = <input type='text' id='ans10' /><span id='cw10' style='color:red' ></span><br>";
+
+
+}
+
+
+var ans=0;
+function ok1(){
+btn.disabled=false;
+but1.style.display='none';
+if(ans1.value==40){cw1.innerHTML='&check;';m++;}else{cw1.innerHTML='&cross;'}
+if(ans2.value==80){cw2.innerHTML='&check;';m++;}else{cw2.innerHTML='&cross;'}
+if(ans3.value==120){cw3.innerHTML='&check;';m++;}else{cw3.innerHTML='&cross;'}
+if(ans4.value==100){cw4.innerHTML='&check;';m++;}else{cw4.innerHTML='&cross;'}
+if(ans5.value==100){cw5.innerHTML='&check;';m++;}else{cw5.innerHTML='&cross;'}
+if(ans6.selectedIndex==3){cw6.innerHTML='&check;';m++;}else{cw6.innerHTML='&cross;'}
+if(ans7.selectedIndex==1){cw7.innerHTML='&check;';m++;}else{cw7.innerHTML='&cross;'}
+if(ans8.value==10){cw8.innerHTML='&check;';m++;}else{cw8.innerHTML='&cross;'}
+if(ans9.value==45){cw9.innerHTML='&check;';m++;}else{cw9.innerHTML='&cross;'}
+if(ans10.value==135){cw10.innerHTML='&check;';m++;}else{cw10.innerHTML='&cross;'}
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + (m *10)+"%";
+infbox.innerHTML="";
+
+
+}
+
+
+
+
+
+
+function again(){window.location.reload();}
+</script>
+
+
+
+
+</body></html>

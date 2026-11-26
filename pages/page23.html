@@ -1,0 +1,321 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' >
+<style>
+input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>20.  ත්‍රිකෝණයක පාද දෙකක මධ්‍ය ලක්ෂ්‍ය යා කරන රේඛාව ත්‍රිකෝණයේ ඉතිරි පාදයට සමාන්තරවන අතර දිගින් එම පාදයෙන් හරි අඩක්  වේ.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top' width='500px'>
+<div style='width:500px;height:460px;' onmousemove='test(event)' >
+<svg width=500px height=460px  onmouseup='ups()' style=''>
+<g id='les1' style='display:none1'>
+<text x=0 y=18 style='font-size:20px' id='help'>මධ්‍ය ලක්ෂ්‍ය ප්‍රමේයය.</text>
+<text x=0 y=48 style='font-size:20px' >AP = PB, AQ = QC</text>
+
+<path d="M300,250  400,400 450,250Z" fill="none" id="tra1" stroke="none" stroke-dasharray="5,5" />
+
+<line fill="none" id="ac" stroke="blue" x1="200" x2="400" y1="100" y2="400"/>
+  <line fill="none" id="ab" stroke="blue" x1="200" x2="100" y1="100" y2="400"/>
+  <line fill="none" id="bc" stroke="blue"  x1="100" x2="400" y1="400" y2="400"/>
+  <line fill="none" id="pq" stroke="blue"  x1="150" x2="300" y1="250" y2="250"/>
+  
+  <line x1=165 y1=175 x2=185 y2=180 stroke='black'/>
+  <line x1=115 y1=320 x2=135 y2=325 stroke='black'/>
+  
+  <line x1=235 y1=175 x2=255 y2=165 stroke='black'/>
+  <line x1=237 y1=178 x2=257 y2=168 stroke='black'/>
+  
+  <line x1=332 y1=320 x2=352 y2=310 stroke='black'/>
+   <line x1=334 y1=323 x2=354 y2=313 stroke='black'/>
+  <line fill="none" id="cr" stroke="blue" stroke-dasharray="5,5"  x1="400" x2="400" y1="400" y2="400"/>
+  <line fill="none" id="qr" stroke="blue" stroke-dasharray="5,5"  x1="300" x2="300" y1="250" y2="250"/>
+  <g id='para' style='display:none'>
+  <path d="M110,345 122,335  128,345" stroke="black" fill='none' />
+  <path transform='translate(300,0)' d="M110,345 122,335  128,345" stroke="black" fill='none' />
+  <circle cx=450 cy=250 r=2 fill='blue' />
+  <text  font-family="serif" font-size="20"   x="462.5"  y="254.40625">R</text>
+  </g>
+  
+  <text font-size="20" font-family="serif" x="187.5"  y="88.40625">A</text>
+  
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_9" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="87.5" xml:space="preserve" y="406.40625">B</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_10" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="418.5" xml:space="preserve" y="401.40625">C</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_11" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="135.5" xml:space="preserve" y="247.40625">P</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_12" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="302.5" xml:space="preserve" y="240.40625">Q</text>
+  
+  
+  <g id='ang' style='display:none'>
+  <path d="M185,140 Q206,150 227,140" fill='none' stroke='red' />
+  <path d="M371,360 Q394,350 415,360" fill='none' stroke='red' />
+  <g id='dub'>
+  <path d="M260,250 Q260,228 280,222" fill='none' stroke='red' />
+  <path d="M263,250 Q263,228 282,225" fill='none' stroke='red' />
+  </g>
+  
+  <g id='dub' transform='rotate(180,300,250)'>
+  <path d="M260,250 Q260,228 280,222" fill='none' stroke='red' />
+  <path d="M263,250 Q263,228 282,225" fill='none' stroke='red' />
+  </g>
+  </g>
+  
+  
+<foreignObject x="45" y="430" width="50" height="30">
+      <button onclick='step1()' style='width:40px' id='bt1' >1</button>
+  </foreignObject>
+<foreignObject x="90" y="430" width="50" height="30">
+      <button onclick='step2()' style='width:40px' id='bt2' disabled>2</button>
+  </foreignObject>
+  
+  
+  
+  
+  
+<foreignObject x="135" y="430" width="50" height="30">
+      <button onclick='step3()' style='width:40px' id='bt3' disabled1>3</button>
+  </foreignObject>
+ 
+ </g>
+
+<g id='les2' style='display:none'>
+<text x=20 y=20 >1).</text>
+<line fill="none" id="svg_16" stroke="#000000" x1="301.5" x2="180.5" y1="101.40625" y2="300.40625"/>
+  <line fill="none" id="svg_17" stroke="#000000" x1="409.5" x2="301.5" y1="300.40625" y2="100.40625"/>
+  <line fill="none" id="svg_19" stroke="#000000" x1="181.5" x2="411.5" y1="301.40625" y2="300.40625"/>
+  <line fill="none" id="svg_21" stroke="#000000" x1="241.5" x2="355.5" y1="201.40625" y2="201.40625"/>
+  <line fill="none" id="svg_22" stroke="#000000" x1="241.5" x2="298.5" y1="201.40625" y2="299.40625"/>
+  <line fill="none" id="svg_23" stroke="#000000" x1="355.5" x2="299.5" y1="201.40625" y2="299.40625"/>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_25" stroke="#000000" stroke-width="0" text-anchor="middle" x="294.5" xml:space="preserve" y="93.40625">A</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_26" stroke="#000000" stroke-width="0" text-anchor="middle" x="168.5" xml:space="preserve" y="312.40625">B</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_27" stroke="#000000" stroke-width="0" text-anchor="middle" x="423.5" xml:space="preserve" y="310.40625">C</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_28" stroke="#000000" stroke-width="0" text-anchor="middle" x="224.5" xml:space="preserve" y="201.40625">D</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_29" stroke="#000000" stroke-width="0" text-anchor="middle" x="367.5" xml:space="preserve" y="201.40625">E</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_30" stroke="#000000" stroke-width="0" text-anchor="middle" x="296.5" xml:space="preserve" y="318.40625">F</text>
+  <text fill="#000000" font-family="serif" font-size="18" id="svg_32" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="201.5" xml:space="preserve" y="294.40625">65</text>
+  <text fill="#000000" font-family="serif" font-size="18" id="svg_33" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="295.5" xml:space="preserve" y="136.40625">55</text>
+  <text fill="#000000" font-family="serif" font-size="18" id="svg_34" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="377.5" xml:space="preserve" y="293.40625">60</text>
+  <text fill="#000000" font-family="serif" font-size="12" id="svg_36" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="211.5" xml:space="preserve" y="284.40625">0</text>
+  <text fill="#000000" font-family="serif" font-size="12" id="svg_37" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="387.5" xml:space="preserve" y="283.40625">0</text>
+  <text fill="#000000" font-family="serif" font-size="12" id="svg_38" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="307.5" xml:space="preserve" y="129.40625">0</text>
+  <text x=50 y=20 >ABC ත්‍රිකෝණයේ AB, BC, CA පාදවල </text>
+  <text x=50 y=50 > මධ්‍යලක්ෂ්‍ය පිළිවෙළින්  D, F  හා E වේ.</text>
+  <text x=50 y=80 > BAC&ang; = 55&deg;</text>
+  <text x=50 y=110 > ABC&ang; = 65&deg;</text>
+<text x=50 y=140 > ACB&ang; = 60&deg;</text>
+</svg>
+</div>
+
+</td><td style='vertical-align:top;'><div  style='font-size:16px;text-align:center' class="" id="mark">
+</div>
+<pre id="inf" style='font-size:16px;'></pre>
+
+<pre style='font-size:16px;' class=""  id="infbox"></pre>
+<button onclick="ok1()" style="display:none" class='' id="but1">හරි වැරදි</button>
+
+
+<pre id='check1' style='font-size:16px;'></pre>
+
+</td></tr>
+<tr><td colspan=2>
+
+
+<button onclick="ex()"   class=''  id="btn" >අභ්‍යාස 1</button>
+
+<button onclick="again()"   >නැවත</button>
+
+</td></tr>
+
+</table>
+
+
+<script>
+var n1=300;var n2=400;var n3=400;
+function ani1(){
+var t=setTimeout('ani1()',10);
+n1++;
+
+if(n1>450){
+n1=450;
+clearTimeout(t);
+para.style.display='block';
+}
+qr.setAttribute('x2',n1);
+}
+function ani2(){
+var t=setTimeout('ani2()',30);
+n2++;
+n3=n3-3;
+if(n2>450){
+
+n2=450;
+n3=250;
+clearTimeout(t);
+}
+
+cr.setAttribute('x2',n2);
+cr.setAttribute('y2',n3);
+}
+
+function step1(){
+inf.innerHTML="";
+n1=300; n2=400; n3=400;
+qr.setAttribute('x2',300);
+cr.setAttribute('x2',400);
+cr.setAttribute('y2',400);
+para.style.display='none';
+ani1();ani2();
+inf.innerHTML="දික් කළ PQ , R හිදී හමුවනසේ  <br>BPට සමාන්තරව  C හරහා <br>රේඛාවක් ඇඳීම.";
+bt1.disabled=true;
+bt2.disabled=false;
+}
+function step2(){
+inf.innerHTML+="<br>  APQ&xutri; හා  RCQ&xutri; වල <br>  AQ = QC(දී ඇත)<br>PAQ&ang; = RCQ&ang;(BA//CR ඒකාන්තර කෝණ) <br>AQP&ang; = RQC&ang; (ප්‍රතිමුඛ කෝණ) <br>&therefore; APQ&xutri; &equiv; RCQ&xutri;  <br>ත්‍රිකෝණ දෙක අංගසම වේ. <br>කෝ.කෝ.පා. අවස්ථාව.";
+
+tra1.setAttribute('fill','#fdd')
+tra1.setAttribute('stroke','blue')
+ac.setAttribute('stroke','red');
+
+
+ang.style.display='block';
+
+bt2.disabled=true;
+bt3.disabled=false;
+}
+
+
+
+
+
+
+function step3(){
+
+
+
+inf.innerHTML+="<br><span id='inf2' ></span>";
+ang.style.display='none';
+
+ani();
+bt3.disabled=true;
+bt1.disabled=false;
+}
+var nn=0;
+function ani(){
+var t=setTimeout('ani()',20)
+nn++;
+inf2.innerHTML="අනුරූප අංගද සමානවේ.    ";
+tra1.setAttribute('transform','rotate('+nn+',300,250)');
+
+if(nn>179){
+
+tra1.setAttribute('transform','rotate('+180+',300,250)');
+
+}
+if(nn>250){
+clearTimeout(t);nn=0;
+tra1.setAttribute('transform','rotate('+0+',300,250)');
+inf2.innerHTML+="<br>  PQ = QR<br>  PQ = &frac12;PR<br>  AP = CR <br>  BP = CR<br>BCRP සමාන්තරාස්‍රයකි.</span> <br>සම්මුඛ පාද දෙක <br>සමාන හා සමාන්තර නිසා.  <br>  PR = BC <br><span style='font-size:18px;color:blue' > PQ // BC  PQ = &frac12;BC  </span>";
+
+ac.setAttribute('stroke','blue');
+tra1.setAttribute('fill','none');
+tra1.setAttribute('stroke','none');
+}
+}
+
+
+var boc;
+var num=1; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+inf.innerHTML="";
+help.style.display='none'; 
+btn.disabled=true;
+num++;
+
+les1.style.display='none';
+
+if(num==2){
+
+les2.style.display='block';
+but1.style.display='block';
+btn.style.display='none'; 
+infbox.innerHTML="<br>i.   DF =  <select id='ans1'><option>?</option><option>EF</option><option>DE</option><option>AE</option></select><br><br>ii.  AB =  <select id='ans2'><option>?</option><option>2EF</option><option>2DE</option><option>AC</option></select><br><br>iii. ADE&ang; = <input type='text' id='ans3' /><br><br>iv.  BDF&ang; = <input type='text' id='ans4' /><br><br>v.   BFD&ang; = <input type='text' id='ans5' /><br><br>vi.  CEF&ang; = <input type='text' id='ans6' /><br><br>vii. DFE&ang; = <input type='text' id='ans7' /><br><br>viii.DEF&ang; = <input type='text' id='ans8' /><br><br>ix.  EDF&ang; = <input type='text' id='ans9' /><br><br>x.   CFE&ang; = <input type='text' id='ans10' />";
+
+
+}
+
+
+
+}
+
+
+var ans=0;var cw1,cw2,cw3,cw4,cw5,cw6,cw7,cw8,cw9,cw10;
+function ok1(){
+btn.disabled=false;
+but1.style.display='none';
+if(num==2 && ans1.selectedIndex==3){cw1='&check;';m++;}else{cw1='&cross;'}
+
+if(num==2 && ans2.selectedIndex==1){cw2='&check;';m++;}else{cw2='&cross;'}
+
+if(num==2 && ans3.value==65){cw3='&check;';m++;}else{cw3='&cross;'}
+
+if(num==2 && ans4.value==55){cw4='&check;';m++;}else{cw4='&cross;'}
+if(num==2 && ans5.value==60){cw5='&check;';m++;}else{cw5='&cross;'}
+if(num==2 && ans6.value==55){cw6='&check;';m++;}else{cw6='&cross;'}
+
+if(num==2 && ans7.value==55){cw7='&check;';m++;}else{cw7='&cross;'}
+
+if(num==2 && ans8.value==65){cw8='&check;';m++;}else{cw8='&cross;'}
+
+if(num==2 && ans9.value==60){cw9='&check;';m++;}else{cw9='&cross;'}
+if(num==2 && ans10.value==65){cw10='&check;';m++;}else{cw10='&cross;'}
+
+check1.innerHTML="<br>i.    DF = "+ans1.value+" <span style='color:red'>"+cw1+"</span><br>ii.   AB = "+ans2.value+" <span style='color:red'>"+cw2+"</span><br>iii.  ADE&ang; = "+ans3.value+"&deg; <span style='color:red'>"+cw3+"</span><br>iv.   BDF&ang; = "+ans4.value+"&deg; <span style='color:red'>"+cw4+"</span><br>v.    BFD&ang; = "+ans5.value+"&deg; <span style='color:red'>"+cw5+"</span><br>vi.   CEF&ang; = "+ans6.value+"&deg; <span style='color:red'>"+cw6+"</span><br>vii.  DFE&ang; = "+ans7.value+"&deg; <span style='color:red'>"+cw7+"</span><br>viii. DEF&ang; = "+ans8.value+"&deg; <span style='color:red'>"+cw8+"</span><br>ix.   EDF&ang; = "+ans9.value+"&deg; <span style='color:red'>"+cw9+"</span><br>x.    CFE&ang; = "+ans10.value+"&deg; <span style='color:red'>"+cw10+"</span>";
+
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + (m *10)+"%";
+infbox.innerHTML="";
+
+}
+
+
+
+
+
+
+
+
+
+
+function again(){window.location.reload();}
+</script>
+
+
+
+
+</body></html>

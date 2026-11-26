@@ -1,0 +1,404 @@
+﻿
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' onload='lod()'>
+
+   <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+
+
+var li="";var tx="0";var li2="";
+function lod(){
+
+for(i=0; i<500;i=i+20){li+="<line stroke='#ddd' x1=0 y1="+i+" x2=500 y2="+i+" /><line style='stroke:#ddd' y1=0 x1="+i+" y2=470 x2="+i+" />";
+ }
+ grid.innerHTML=li;
+}
+</script>
+
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>4.  (iii). &nbsp; සරල රේඛා දෙකක් තීර්යක් රේඛාවකින් කැපීමෙන් සෑදෙන  මිත්‍ර  කෝණ දෙකක එකතුව ඍජුකෝණ 2ක්(180&deg;)නම්  එම සරල රේඛා දෙක එකිනෙක  සමාන්තර වේ.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top'>
+<div style='width:500px;height:470px;	' onmousemove='test(event)' >
+<svg width=500px height=470px  onmouseup='ups()' style=''>
+
+
+
+<g id='grid'></g>
+<g id='layer1' style='display:none1'>
+<text x=0 y=12 style='font-size:18px' id='help'>ඊතල මත ක්ලික් කර CAB කෝණය වෙනස් කරන්න.</text>
+<g id=''>
+
+
+</g> 
+
+
+
+
+
+<g id='para' style='display:none'>
+<text x=320 y=206  style='font-size:24px'>&Gt;</text>
+<text x=320 y=326  style='font-size:24px'>&Gt;</text>
+
+</g>
+
+
+<line x1=120px y1=200px x2=440px y2=120px stroke='blue' id="ln" />
+
+<line x1=40px y1=320px x2=440px y2=320px stroke='blue' id="" />
+
+<line x2=120px y2=200px x1=340px y1=420px stroke='blue' id="ln2"/>
+
+
+<line x2=120px y2=200px x1=120px y1=320px stroke='#faa' id=""/>
+
+<line x2=440px y2=120px x1=440px y1=320px stroke='#faa' id="ln3"/>
+<text x=100px y=220px >A</text>
+<text x=70px y=270px >h = 6</text>
+<text x=220px y=340px >B</text>
+<text x=445px y=116px id='cp'>C</text>
+
+<text x=450px y=160px id='hh'>10</text>
+
+<text x=40px y=340px >P</text>
+
+<text x=450px y=340px >R</text>
+
+<text x=150 y=225 id='txt1' fill='red'> 59&deg;</text>
+
+
+
+<text x=245 y=315 id='txt2' fill='blue'> 135&deg;</text>
+
+
+
+
+<circle cx=440px cy=120px r=3px id='circ' stroke='red' onmousedown='down()' onmouseup='up()' style='cursor:pointer'/>
+
+
+<circle cx=240px cy=320px r=2px  id=''/>
+
+<circle cx=120px cy=200px r=2px  id=''/>
+<foreignObject x="440" y="360" width="50" height="50">
+      <button onclick='step2()' style='width:40px;font-size:30px' id='bt2' >&#8593;</button>
+  </foreignObject>
+<foreignObject x="440" y="420" width="50" height="50">
+      <button onclick='step1()' style='width:40px;font-size:30px' id='bt1' >&#8595;
+</button>
+  </foreignObject>
+  </g>
+  <g id='prob' style='display:none'>
+ <line x1=260px y1=120px x2=120px y2=400px stroke='black' id="" /> 
+ <line x1=260px y1=120px x2=420px y2=400px stroke='black' id="" /> 
+ <line x1=40px y1=320px x2=480px y2=320px stroke='black' id="" /> 
+ <line x1=80px y1=220px x2=460px y2=220px stroke='black' id="" /> 
+ 
+ <line x1=210px y1=220px x2=260px y2=320px stroke='black' id="" /> 
+ <line x1=317px y1=220px x2=260px y2=320px stroke='black' id="" />
+ <text x=240 y=110 >A</text>
+ <text x=180 y=200 >B</text>
+ <text x=330 y=200 >C</text>
+  <text x=70 y=200 >D</text>
+  <text x=450 y=200 >E</text>
+  
+  <text x=130 y=300 >F</text>
+  <text x=390 y=300 >G</text>
+ <text x=30 y=300 >H</text>
+  <text x=480 y=300 >I</text> 
+  
+  <text x=240 y=340 >J</text>
+  <text x=100 y=400 >K</text>
+  <text x=430 y=400 >L</text>
+  <text x=250 y=150 id='ang1' fill='red' style='font-size:14px;display:none'>50&deg;</text>
+  <text x=185 y=213 id='ang2' fill='red' style='font-size:14px;display:none'>110&deg;</text>
+  <text x=220 y=213 id='ang3' fill='red' style='font-size:14px;display:none'>70&deg;</text>
+  <text x=283 y=213 id='ang4' fill='red' style='font-size:14px;display:none'>60&deg;</text>
+  <text x=317 y=213 id='ang5' fill='red' style='font-size:14px;display:none;'>120&deg;</text>
+  <text x=185 y=233 id='ang6' fill='red' style='font-size:14px;display:none'>70&deg;</text>
+  <text x=200 y=253 id='ang7' fill='red' style='font-size:14px;display:none'>50&deg;</text>
+  <text x=220 y=233 id='ang8' fill='red' style='font-size:14px;display:none'>60&deg;</text>
+  
+  <text x=290 y=233 id='ang9' fill='red' style='font-size:14px;display:none'>70&deg;</text>
+  <text x=305 y=253 id='ang10' fill='red' style='font-size:14px;display:none'>50&deg;</text>
+  <text x=325 y=233 id='ang11' fill='red' style='font-size:14px;display:none;font-style:italic'>c&deg;</text>
+  
+  <text x=138 y=313 id='ang12' fill='red' style='font-size:14px;display:none'>110&deg;</text>
+  <text x=170 y=313 id='ang13' fill='red' style='font-size:14px;display:none'>70&deg;</text>
+  <text x=230 y=313 id='ang14' fill='red' style='font-size:14px;display:none'>60&deg;</text>
+  <text x=250 y=295 id='ang15' fill='red' style='font-size:14px;display:none'>50&deg;</text>
+  <text x=272 y=313 id='ang16' fill='red' style='font-size:14px;display:none'>70&deg;</text>
+  <text x=342 y=313 id='ang17' fill='red' style='font-size:14px;display:none'>60&deg;</text>
+  <text x=372 y=313 id='ang18' fill='red' style='font-size:14px;display:none;font-style:italic'>d&deg;</text>
+  
+  <text x=136 y=335 id='ang19' fill='red' style='font-size:14px;display:none'>70&deg;</text>
+  <text x=162 y=335 id='ang20' fill='red' style='font-size:14px;display:none'>110&deg;</text>
+  <text x=348 y=335 id='ang21' fill='red' style='font-size:14px;display:none'>120&deg;</text>
+  <text x=386 y=335 id='ang22' fill='red' style='font-size:14px;display:none'>60&deg;</text>
+  
+  
+  
+  </g>
+  
+  
+  
+</svg>
+</div>
+</td><td>
+<script>
+
+
+
+
+var p="";var q=0; var r=0;var s=0; var n1=0;var n2=0;
+
+
+
+var a1x=440; var a1y=120; var qpoint=0;
+
+var nn=0;
+function step1(){
+para.style.display='none';
+nn=nn+5 ;if(nn>160){nn=160;}
+
+circ.setAttribute("cy",120+nn);
+ln.setAttribute("y2",120+nn);
+cp.setAttribute("y",116+nn);
+hh.setAttribute("y",160+nn);
+ln3.setAttribute("y2",120+nn);
+q=80-(nn);
+r=320;
+
+s=45+eval((Math.atan(q/r)*(180/(3.14159265358979))).toFixed(0));
+txt1.innerHTML=s+'&deg;';
+hh.innerHTML=10-(nn/20).toFixed(1)
+inf.innerHTML="ABR&ang; = 135&deg;<br>CAB&ang; = "+s+"&deg; <br>ABR&ang; + CAB&ang; = "+(135+s)+"&deg;";
+if(nn==80){inf.innerHTML+="<br>&therefore; AC // PR<br><span style='font-size:18px;color:blue'>(h = CR = ඒකක 6)<br>CAB හා  ABR මිත්‍ර  කෝණ දෙකේ <br>එකතුව ඍජුකෝණ දෙකක්  නිසා <br>AC හා  PR සමාන්තර වේ.</span>";para.style.display='block'}
+}
+function step2(){
+nn=nn-5 ;if(nn<-80){nn=-80;}
+para.style.display='none';
+circ.setAttribute("cy",120+nn);
+ln.setAttribute("y2",120+nn);
+cp.setAttribute("y",116+nn);
+hh.setAttribute("y",160+nn);
+ln3.setAttribute("y2",120+nn);
+q=80-(nn);
+r=320;
+
+s=45+eval((Math.atan(q/r)*(180/(3.14159265358979))).toFixed(0));
+txt1.innerHTML=s+'&deg;';
+hh.innerHTML=10- (nn/20).toFixed(1)
+inf.innerHTML="ABR&ang; = 135&deg;<br>CAB&ang; = "+s+"&deg; <br>ABR&ang; + CAB&ang; = "+(135+s)+"&deg;";
+if(nn==80){inf.innerHTML+="<br>&therefore; AC // PR<br><span style='font-size:18px;color:blue'>(h = CR = ඒකක 6)<br>CAB හා  ABR මිත්‍ර  කෝණ දෙකේ <br>එකතුව ඍජුකෝණ දෙකක්  නිසා <br>AC හා  PR සමාන්තර වේ.</span>";para.style.display='block'}
+}
+
+
+
+var boc;
+var num=0; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+inf.innerHTML='';
+layer1.style.display='none';grid.style.display='none';
+prob.style.display='block';
+ang1.style.display='none';ang2.style.display='none';
+ang3.style.display='none';ang4.style.display='none';
+ang5.style.display='none';ang6.style.display='none';
+ang7.style.display='none';ang8.style.display='none';
+ang9.style.display='none';ang10.style.display='none';
+ang11.style.display='none';ang12.style.display='none';
+ang13.style.display='none';ang14.style.display='none';
+ang15.style.display='none';ang16.style.display='none';
+ang17.style.display='none';ang18.style.display='none';
+ang19.style.display='none';ang20.style.display='none';
+ang21.style.display='none';ang22.style.display='none';
+num++;
+btn.innerHTML="අංක "+num;
+if(num==2){
+inf.style.display='block';
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel1'><option>?</option><option>BF // CJ<option>AC // BJ</option><option>DE // HI</option></select><span id='cw1' style='color:red'></span>";
+ang6.style.display='block';
+ang12.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+if(num==3){
+ang11.style.display='block';
+ang18.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br>c&deg; + d&deg; = 180&deg;<br> "+(num-1)+"). <select id='sel2'><option>?</option><option>BE // JI<option>GC // JB</option><option>BF // CJ</option></select><span id='cw2' style='color:red'></span>";
+}
+if(num==4){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel3'><option>?</option><option>BF // CJ<option>AC // BJ</option><option>BC // FJ</option></select><span id='cw3' style='color:red'></span>";
+ang7.style.display='block';
+ang8.style.display='block';
+ang13.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+
+if(num==5){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel4'><option>?</option><option>BF // CJ<option>AC // BJ</option><option>DE // HI</option></select><span id='cw4' style='color:red'></span>";
+ang9.style.display='block';
+ang10.style.display='block';
+ang17.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+if(num==6){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel5'><option>?</option><option>DE // HI<option>AC // BJ</option><option>BF // CJ</option></select><span id='cw5' style='color:red'></span>";
+ang9.style.display='block';
+ang14.style.display='block';
+ang15.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+if(num==7){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel6'><option>?</option><option>BF // CJ<option>CG // BJ</option><option>BC // FJ</option></select><span id='cw6' style='color:red'></span>";
+ang8.style.display='block';
+ang9.style.display='block';ang10.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+if(num==8){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel7'><option>?</option><option>DE // HI<option>AL // BJ</option><option>KA // JC</option></select><span id='cw7' style='color:red'></span>";
+ang13.style.display='block';
+ang14.style.display='block';ang15.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+if(num==9){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel8'><option>?</option><option>BF // CJ</option><option>DE // HI<option>AL // BJ</option></select><span id='cw8' style='color:red'></span>";
+ang9.style.display='block';
+ang7.style.display='block';
+ang8.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+if(num==10){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br>BJG&ang; + CGJ&ang; = 180&deg;<br> "+(num-1)+"). <select id='sel9'><option>?</option><option>DE // HI<option>AL // BJ</option><option>BF // CJ</option></select><span id='cw9' style='color:red'></span>";
+//ang7.style.display='block';
+//ang8.style.display='block';
+//ang20.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+
+}
+if(num==11){
+inf.innerHTML="හරි පිළිතුර තෝරන්න. <br> "+(num-1)+"). <select id='sel10'><option>?</option><option>AL // BJ</option><option>DE // HI<option>BF // CJ</option></select><span id='cw10' style='color:red'></span>";
+ang16.style.display='block';
+ang8.style.display='block';
+ang15.style.display='block';
+btn.disabled='disabled';
+but.style.display='block';
+btn.innerHTML="අභ්‍යාස";
+}
+
+}
+
+
+</script> 
+
+
+
+
+
+
+
+
+
+
+<div  style='font-size:24px' class="sty" id="mark"></div>
+
+<pre id="inf" style='font-size:20px;display:none1'></pre>
+<div  style='display:none' class="" id="infbox" ><pre id="infans"></pre></div>
+
+
+<br>
+<button onclick="ok()" style="display:none;" class='' id="but">හරි වැරදි</button>
+
+<span  id='tab2'>
+
+
+</span>
+
+</td></tr>
+<tr><td colspan=2>
+
+
+
+<button onclick="ex()"  id="btn" >අභ්‍යාස</button>
+<button onclick="again()"   >නැවත</button>
+
+ 
+
+
+
+
+</td></tr>
+
+</table>
+<script>
+
+var ans=0;
+
+
+function ok(){
+btn.disabled=false;
+
+but.style.display='none';
+if(num==2){if(sel1.selectedIndex==3){cw1.innerHTML='&check;';m++;}else{cw1.innerHTML='&cross;'}}
+
+if(num==3){if(sel2.selectedIndex==1){cw2.innerHTML='&check;';m++;}else{cw2.innerHTML='&cross;'}}
+if(num==4){if(sel3.selectedIndex==3){cw3.innerHTML='&check;';m++;}else{cw3.innerHTML='&cross;'}}
+if(num==5){if(sel4.selectedIndex==3){cw4.innerHTML='&check;';m++;}else{cw4.innerHTML='&cross;'}}
+if(num==6){if(sel5.selectedIndex==1){cw5.innerHTML='&check;';m++;}else{cw5.innerHTML='&cross;'}}
+if(num==7){if(sel6.selectedIndex==2){cw6.innerHTML='&check;';m++;}else{cw6.innerHTML='&cross;'}}
+if(num==8){if(sel7.selectedIndex==3){cw7.innerHTML='&check;';m++;}else{cw7.innerHTML='&cross;'}}
+if(num==9){if(sel8.selectedIndex==1){cw8.innerHTML='&check;';m++;}else{cw8.innerHTML='&cross;'}}
+if(num==10){if(sel9.selectedIndex==2){cw9.innerHTML='&check;';m++;}else{cw9.innerHTML='&cross;'}}
+
+if(num==11){
+if(sel10.selectedIndex==2){cw10.innerHTML='&check;';m++;}else{cw10.innerHTML='&cross;'}
+
+
+btn.style.display='none';
+
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + m*10+"%";
+}
+
+}
+function again(){window.location.reload();}
+</script>
+</body></html>

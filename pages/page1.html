@@ -1,0 +1,355 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' >
+<style>
+
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>1. සරල රේඛාවක් මත බද්ධ කෝණවල එකතුව  180<sup>0</sup></h3>
+</td></tr>
+
+<tr><td style='vertical-align:top'>
+<div style='width:500px;height:460px;' onmousemove='test(event)' >
+<svg width=500px height=460px  onmouseup='ups()' style=''>
+<text x=0 y=12 style='font-size:16px' id='help'>C ලක්ෂ්‍යය ඇදයාමෙන් වෙනස්කර(drag) , ලැබෙන කෝණ අගයන් දෙස බලන්න.</text>
+<g id='layer1'>
+<script>
+
+</script>
+
+</g> 
+
+
+
+<path d="M220,250 A10 10 0 0 1 280,250" fill='none' stroke='black' id='ang'/>
+<rect x=0px y=0px width=0px height=0px stroke='none' fill='white' id='cover'/>
+
+
+<line x1=50px y1=250px x2=450px y2=250px stroke='blue' id="ln" />
+
+<line x2=250px y2=50px x1=250px y1=250px stroke='blue' id="ln2"/>
+<text x=40px y=270px >A</text>
+<text x=250px y=270px >O</text>
+<text x=460px y=270px >B</text>
+<text x=250px y=40px id='cp'>C</text>
+
+<text x=320 y=290 id='txt'>BOC&ang; = 90&deg;</text>
+<text x=130 y=290 id='txt2'>AOC&ang; = 90&deg;</text>
+
+<circle cx=250px cy=50px r=4px id='circ' stroke='red' onmousedown='down()' onmouseup='up()' style='cursor:pointer'/>
+<circle cx=250px cy=250px r=3px />
+
+
+
+
+
+<script>
+var p="";var q=0; var r=0;var s=0;
+function ups(){p=0;}
+function down(){p=1; }
+function up(){p=0;  
+ }
+
+
+
+var a1x=250; var a1y=50;
+var n=0;
+function test(event){
+n++;
+if(p==1){
+var point=bookPoint(event); a1x=point.x; a1y=point.y;
+circ.setAttribute('cx',a1x);
+circ.setAttribute('cy',a1y);
+
+cp.setAttribute("x",a1x);
+cp.setAttribute("y",a1y-15);
+
+ln2.setAttribute("x2",a1x);
+ln2.setAttribute("y2",a1y);
+q=250-(a1y);
+r=(a1x)-250;
+
+s=eval((Math.atan(q/r)*(180/(3.14159265358979))).toFixed(0));
+if(s<0){s=180+s}
+
+
+cover.setAttribute("transform","rotate("+ (90-s) +" 250 250)");
+
+
+
+
+
+
+if(a1y>250){
+
+g1.setAttribute("transform","rotate(180 250 290)");
+
+
+txt.setAttribute('y',210)
+txt2.setAttribute('y',210)
+
+txt.innerHTML="BOC&ang; = "+ (180-s) + "&deg;";
+txt2.innerHTML="AOC&ang; = "+ (s) + "&deg;";
+
+ang.setAttribute("d","M220,250 A10 10 0 0 0 280,250");
+
+inf.innerHTML=" AOB&ang; = 180&lt;sup &gt;0 &lt;/sup &gt;(සරල කෝණය) &lt;/br &gt; AOB&ang; = BOC&ang; + AOC&ang;&lt;/br &gt;      = "+ (180-s) + "&lt;sup &gt;0 &lt;/sup &gt; + " + (s)+"&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;      = 180&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;        __________ &lt;/br &gt;&lt;/br &gt; AOB සරල රේඛාවකි. &lt;/br &gt; BOC&ang; = "+(180-s)+"&lt;sup &gt;0 &lt;/sup &gt; නම් &lt;/br &gt; AOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - BOC&ang;&lt;/br &gt; AOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - "+(180-s)+ "&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;      = "+(s)+ "&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;        __________ &lt;/br &gt;&lt;/br &gt; AOB සරල රේඛාවකි. &lt;/br &gt; AOC&ang; = "+(s)+"&lt;sup &gt;0 &lt;/sup &gt; නම් &lt;/br &gt; BOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - AOC&ang;&lt;/br &gt; BOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - "+(s)+ "&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;      = "+(180-s)+ "&lt;sup &gt;0 &lt;/sup &gt;"
+
+
+
+}else{
+
+g1.setAttribute("transform","rotate(0 0 0)");
+g1.setAttribute("transform","translate(0 -80)");
+
+txt.setAttribute('y',290)
+txt2.setAttribute('y',290)
+txt.innerHTML="BOC&ang; = "+ s + "&deg;";
+txt2.innerHTML="AOC&ang; = "+ (180-s) + "&deg;";
+ang.setAttribute("d","M220,250 A10 10 0 0 1 280,250");
+
+inf.innerHTML=" AOB&ang; = 180&lt;sup &gt;0 &lt;/sup &gt;(සරල කෝණය) &lt;/br &gt; AOB&ang; = BOC&ang; + AOC&ang;&lt;/br &gt;      = "+ s + "&lt;sup &gt;0 &lt;/sup &gt; + " + (180-s)+"&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;      = 180&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;        __________ &lt;/br &gt;&lt;/br &gt; AOB සරල රේඛාවකි. &lt;/br &gt; BOC&ang; = "+(s)+"&lt;sup &gt;0 &lt;/sup &gt; නම් &lt;/br &gt; AOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - BOC&ang;&lt;/br &gt; AOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - "+(s)+ "&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;      = "+(180-s)+ "&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;        __________ &lt;/br &gt;&lt;/br &gt; AOB සරල රේඛාවකි. &lt;/br &gt; AOC&ang; = "+(180-s)+"&lt;sup &gt;0 &lt;/sup &gt; නම් &lt;/br &gt; BOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - AOC&ang;&lt;/br &gt; BOC&ang; = 180&lt;sup &gt;0 &lt;/sup &gt; - "+(180-s)+ "&lt;sup &gt;0 &lt;/sup &gt;&lt;/br &gt;      = "+(s)+ "&lt;sup &gt;0 &lt;/sup &gt;"
+
+
+}
+
+
+}else{
+circ.setAttribute('cx',a1x);
+circ.setAttribute('cy',a1y);
+
+}
+
+
+
+
+}
+
+</script> 
+
+<g id="g1" transform="translate(0 -80)" style='display:none'>
+<script>
+var a="";
+for(i=0;i<190; i=i+10){
+a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",200);
+a.setAttribute("y1",330);
+a.setAttribute("x2",94);
+a.setAttribute("y2",330);
+a.setAttribute("stroke","gray");
+a.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(a);
+}
+var b="";
+for(i=0;i<180; i=i+5){
+b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",70);
+b.setAttribute("y1",330);
+b.setAttribute("x2",54);
+b.setAttribute("y2",330);
+b.setAttribute("stroke","gray");
+b.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(b);
+}
+var c="";
+for(i=0;i<180; i=i+1){
+c=document.createElementNS('http://www.w3.org/2000/svg','line');
+c.setAttribute("x1",60);
+c.setAttribute("y1",330);
+c.setAttribute("x2",54);
+c.setAttribute("y2",330);
+c.setAttribute("stroke","gray");
+c.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(c);
+}
+</script>
+<path d="M50 330 A30,30 0 1,1 450,330Z "  style='stroke:gray;fill:none'/>
+<defs>
+<path d="M80 330 A30,30 0 1,1 420,330Z " id="tp" />
+</defs>
+
+<text x="0px" y="0px" style="font-size:12px">
+      <textPath xlink:href="#tp" >
+      &nbsp &nbsp &nbsp 170 &nbsp &nbsp 160 &nbsp &nbsp 150 &nbsp &nbsp140&nbsp &nbsp130&nbsp&nbsp 120&nbsp&nbsp 110&nbsp &nbsp 100 &nbsp &nbsp 090 &nbsp&nbsp 080&nbsp  &nbsp 070&nbsp &nbsp 060&nbsp &nbsp 050 &nbsp  &nbsp040&nbsp &nbsp  030&nbsp  &nbsp 020&nbsp&nbsp 010
+     
+ </textPath>
+    </text>
+
+<def><path d="M95 330 A30,30 0 1,1 405,330Z " id="tp2" style='stroke:gray;fill:none'/></def>
+<text x="0" y="0" style="font-size:12px">
+      <textPath xlink:href="#tp2" >
+     &nbsp  &nbsp &nbsp 010&nbsp &nbsp020 &nbsp &nbsp030 &nbsp&nbsp040&nbsp&nbsp050&nbsp &nbsp 060&nbsp&nbsp070&nbsp &nbsp080 &nbsp&nbsp090 &nbsp &nbsp100 &nbsp&nbsp110&nbsp &nbsp120 &nbsp &nbsp130 &nbsp&nbsp140&nbsp 150&nbsp &nbsp160&nbsp&nbsp170
+     
+ </textPath>
+    </text>
+
+
+
+<path d="M200 330 A30,30 0 1,1 300,330Z "  style='stroke:gray;fill:none'/>
+<line x1=250 y1=330 x2=250 y2=280 style='stroke:gray;fill:none' />
+</g>
+
+</svg>
+</div>
+
+</td><td><div  style='font-size:16px;' class="" id="mark"><pre id="inf"></pre></div>
+
+
+
+<input type='text' id='intx' class=''style='width:80px;display:none'/>
+<br>
+<button onclick="ok()" style="display:none" class='' id="but">හරි වැරදි</button>
+<div  style='font-size:16px;display:none;' class="" id="infbox" ><pre id="infans"></pre></div>
+
+
+</td></tr>
+<tr><td colspan=2>
+
+<button  onclick="check(this)"   class=''  id="btn2"/>මනින්න</button>
+<button onclick="ex()"   class=''  id="btn" >අභ්‍යාස</button>
+
+<button onclick="again()"   >නැවත</button>
+
+</td></tr>
+
+</table>
+
+
+<script>
+
+var dis=0;
+function check(me){
+dis++;
+if(dis>1){dis=0}
+if(dis==1){
+g1.style.display='block';
+me.innerHTML="තබන්න";
+}
+else{
+g1.style.display='none';
+me.innerHTML="මනින්න";
+}
+}
+
+var boc;
+var num=0; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+btn2.style.display='none';
+help.style.display='none';
+g1.style.display='none';
+if(num<1){inf.innerHTML=""; txt.innerHTML="";}
+
+num++;
+btn.innerHTML="අංක "+num;
+boc=0;s=0; a1x=250;  a1y=50;
+infbox.style.display='block';
+
+
+ang.setAttribute("d","M220,250 A10 10 0 0 1 280,250");
+
+
+txt.style.top="375px";
+
+cp.setAttribute("transform","rotate("+0+" 250 250)");
+cp.setAttribute("x","250px");
+cp.setAttribute("y","40px");
+ln2.setAttribute("transform","rotate("+0+" 250 250)");
+ln2.setAttribute("x1","250px");
+ln2.setAttribute("y1","250px");
+ln2.setAttribute("x2","250px");
+ln2.setAttribute("y2","50px");
+
+cover.setAttribute("x","200px");
+cover.setAttribute("y","200px");
+cover.setAttribute("transform","rotate("+ (0) +" 250 250)");
+
+
+circ.style.display='none';
+txt2.style.display='none';
+
+if(num>1){
+btn.disabled='disabled';
+boc=Math.floor(Math.random() * 160)-80;
+txt.innerHTML="BOC&ang;="+(90-boc)+"&deg;";
+cp.setAttribute("transform","rotate("+boc+" 250 250)");
+
+ln2.setAttribute("transform","rotate("+boc+" 250 250)");
+cover.setAttribute("transform","rotate("+ (boc) +" 250 250)");
+inf.innerHTML=(num-1) +".  AOB සරල රේඛාවකි. <br>  BOC&ang;="+(90-boc)+"&deg;<br>  AOC&ang;  හි අගය යොදන්න."; 
+
+but.style.display='block';
+intx.style.display='block';
+intx.value="";
+intx.focus();
+
+
+}
+if(num>10){
+btn.innerHTML="අභ්‍යාස";
+}
+}
+
+
+var ans=0;
+function ok(){
+btn.disabled=false;
+ans=eval(intx.value);
+if(intx.value==""){ans=0}
+if(ans==180-(90-boc)){
+m++;
+infans.innerHTML +=(num-1) +".BOC&ang;= " +(90-boc)+"&deg; AOC&ang; =" +ans +"&deg; <span style='color:red'>&check;</span> <br>";
+}
+else{
+infans.innerHTML +=(num-1) +".BOC&ang;= " +(90-boc)+"&deg; AOC&ang; =" +ans +"&deg;<span style='color:red'>&cross;</span> <br>";
+}
+but.style.display='none';
+intx.style.display='none';
+if(num>10){
+btn.innerHTML="අභ්‍යාස";
+btn.disabled='disabled';
+inf.innerHTML="";
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + ((m /(num-1))*100).toFixed(0)+"%";
+}
+
+
+}
+
+
+
+
+
+
+function again(){window.location.reload();}
+</script>
+
+
+
+
+</body></html>

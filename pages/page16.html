@@ -1,0 +1,334 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script src="../katex/katex.min.js"></script>
+    <link rel="stylesheet" href="../katex/katex.min.css">
+    <link rel="stylesheet" href="../css/book.css">
+    <script src="../js/book.js"></script>
+
+
+  
+<style type="text/css">
+
+</style></head>
+<body style='margin-left:10px;margin-top:-10px' bgcolor='' >
+<style>
+.flip1 {
+   transition: transform 0.8s;
+  transform-style: preserve-3d;
+  transform: rotateY(-180deg);
+  transform-origin: 0% 0%;
+  
+}
+.flip2 {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transform-origin: 0% 0%;
+  
+}	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+<table  width='890px' border=0>
+<tr><td colspan=2>
+<h3 class='sty1'>13.  ත්‍රිිකෝණයක කෝණ දෙකක් සමාන වේ නම් එම කෝණ දෙකට සම්මුඛ පාද දෙක සමාන වේ.</h3>
+</td></tr>
+
+<tr><td style='vertical-align:top' width='500px'>
+<div style='width:500px;height:460px;' onmousemove='test(event)' >
+<svg width=500px height=460px  onmouseup='ups()' style=''>
+<g id='les1' style='display:none1'>
+<text x=0 y=18 style='font-size:26px' id='help'>සමද්විපාද ත්‍රිකෝණ.</text>
+
+
+
+
+
+<g id='tr1'>
+<line x1=80px y1=250px x2=230px y2=30px stroke='blue' id="ln1" />
+
+<line x2=80px y2=250px x1=230px y1=250px stroke='blue' id="ln3"/>
+<circle cx=230px cy=30px r=2px />
+<circle cx=80px cy=250px r=2px />
+
+</g>
+<g id='tr2'>
+<line x1=380px y1=250px x2=230px y2=30px stroke='blue' id="ln4" />
+<line x2=380px y2=250px x1=230px y1=250px stroke='blue' id="ln5"/>
+<circle cx=380px cy=250px r=2px />
+
+
+<path d='M 230,65 Q 240,70 250,60 ' stroke='black' fill='none' id='a2' style='display:none' />
+
+<path d='M 350,250 Q 350,235 363,223 ' stroke='black' fill='none' id='aa2' style='' />
+</g>
+<line x2=230px y2=30px x1=230px y1=30px stroke='blue' id="ln2"  stroke-dasharray='5,5'/>
+<circle cx=230px cy=250px r=2px id='c1' style='display:none' fill='blue'/>
+<text x=230px y=270px id='t1' style='display:none'>D</text>
+
+
+
+
+<path d='M 210,60 Q 220,70 230,65 ' stroke='black' fill='none' id='a1' style='display:none' />
+<path d='M 110,250 Q 110,235 97,223 ' stroke='black' fill='none' id='aa1' style='' />
+
+
+<text x=60px y=270px >B</text>
+<text x=390px y=270px >C</text>
+<text x=230px y=20px >A</text>
+
+
+
+<foreignObject x="45" y="350" width="50" height="30">
+      <button onclick='step1()' style='width:40px' id='bt1' >1</button>
+  </foreignObject>
+<foreignObject x="90" y="350" width="50" height="30">
+      <button onclick='step2()' style='width:40px' id='bt2' disabled>2</button>
+  </foreignObject>
+  
+  
+  
+  
+  
+<foreignObject x="135" y="350" width="50" height="30">
+      <button onclick='step3()' style='width:40px' id='bt3' disabled1>3</button>
+  </foreignObject>
+ 
+ </g>
+
+<g id='les2' style='display:none'>
+<text x=20 y=20 >1).</text>
+
+<line x1=150 y1=200 x2=350 y2=200 stroke='black' />
+<line x1=150 y1=200 x2=120 y2=20 stroke='black' />
+<line x1=120 y1=20 x2=350 y2=200 stroke='black' />
+<line x1=340 y1=100 x2=350 y2=200 stroke='black' />
+<line x1=340 y1=100 x2=150 y2=200 stroke='black' />
+
+<text x=100 y=18 >A</text>
+<text x=265 y=125 >E</text>
+<text x=130 y=205 >B</text>
+<text x=350 y=105 >C</text>
+<text x=360 y=205 >D</text>
+
+<text x=0 y=230 >AB // CD ,   BDA&ang; = CDA&ang;,  BAD&ang; = 40&deg;,  BED&ang;= 110&deg;</text>
+
+
+
+
+
+
+
+</g> 
+<g id='les3' style='display:none'>
+<text x=20 y=260 >2).</text>
+
+<line x1=50 y1=400 x2=200 y2=400 stroke='black' />
+<line x1=160 y1=260 x2=200 y2=400 stroke='black' />
+<line x1=160 y1=260 x2=50 y2=400 stroke='black' />
+<line x1=160 y1=260 x2=200 y2=400 stroke='black' />
+
+<text x=30 y=425 >P</text>
+<text x=210 y=425 >R</text>
+
+<text x=165 y=260 >Q</text>
+
+
+<text x=50 y=445 >PQR&ang; = 58&deg;, PRQ&ang; = 64&deg; </text>
+</g> 
+</svg>
+</div>
+
+</td><td style='vertical-align:top;'><div  style='font-size:16px;text-align:center' class="" id="mark">
+</div>
+<pre id="inf" style='font-size:16px;'></pre>
+
+<pre style='font-size:16px;' class=""  id="infbox"></pre>
+<button onclick="ok1()" style="display:none" class='' id="but1">හරි වැරදි</button>
+<button onclick="ok2()" style="display:none" class='' id="but2">හරි වැරදි</button>
+
+<pre id='check1' style='font-size:16px;'></pre>
+<pre id='check2' style='font-size:16px;'></pre>
+</td></tr>
+<tr><td colspan=2>
+
+
+<button onclick="ex()"   class=''  id="btn" >අභ්‍යාස 1</button>
+
+<button onclick="again()"   >නැවත</button>
+
+</td></tr>
+
+</table>
+
+
+<script>
+var n1=30;
+function ani1(){
+var t=setTimeout('ani1()',10);
+n1++;if(n1>250){
+n1=250;
+c1.style.display='block';
+t1.style.display='block';
+a1.style.display='block';
+a2.style.display='block';
+clearTimeout(t);
+}
+ln2.setAttribute('y2',n1);
+}
+function step1(){
+c1.style.display='none';
+t1.style.display='none';
+a1.style.display='none';
+a2.style.display='none';
+inf.innerHTML="";
+n1=30;
+ani1();
+inf.innerHTML="BAC&ang; හි කෝණ සමච්ඡේදකය  <br>ඇඳීම.";
+bt1.disabled=true;
+bt2.disabled=false;
+}
+function step2(){
+inf.innerHTML+="<br>  ABD&xutri; හා  ACD&xutri; වල <br>  ABD&ang; = ACD&ang; (දී ඇත)<br>  BAD&ang; = CAD&ang; (සමච්ඡේදවීමෙන්) <br>    AD = AD (පොදු පාදය) <br>&therefore; ABD&xutri; &equiv; ACD&xutri;   <br>ත්‍රිකෝණ දෙක අංගසම වේ. <br>කෝ.කෝ.පා. අවස්ථාව.";
+a1.setAttribute('stroke','red');
+a2.setAttribute('stroke','red');
+aa1.setAttribute('stroke','red');
+aa2.setAttribute('stroke','red');
+
+ln2.setAttribute('stroke','red');
+bt2.disabled=true;
+bt3.disabled=false;
+}
+
+
+
+
+
+
+function step3(){
+
+ln1.setAttribute('stroke','blue');
+ln2.setAttribute('stroke','blue');
+ln4.setAttribute('stroke','blue');
+ln5.setAttribute('stroke','blue');
+a1.setAttribute('stroke','blue');
+a2.setAttribute('stroke','blue');
+aa1.setAttribute('stroke','blue');
+aa2.setAttribute('stroke','blue');
+inf.innerHTML+="<br><span id='inf2' ></span>";
+
+tr2.setAttribute('class','flip1');
+ani();
+bt3.disabled=true;
+bt1.disabled=false;
+}
+var nn=0;
+function ani(){
+var t=setTimeout('ani()',20)
+nn++;
+
+if(nn>0){
+inf2.innerHTML="අනුරූප අංගද සමානවේ. <br>   ";
+
+}
+if(nn>100){
+inf2.innerHTML+="<br><span style='font-size:18px;color:blue' >&therefore; <u>AB  =  AC </u></span>  <br>";
+tr2.setAttribute('class','flip2');
+clearTimeout(t);nn=0;
+}
+
+}
+
+
+var boc;
+var num=1; var svc=""; var svw="";var m=0; var ansbox="";
+function ex(){
+inf.innerHTML="";
+help.style.display='none'; 
+btn.disabled=true;
+num++;
+
+les1.style.display='none';
+
+if(num==2){
+les3.style.display='none';
+les2.style.display='block';
+but1.style.display='block';
+btn.innerHTML="අභ්‍යාස 2 "
+infbox.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br><br>i.    CDE&ang; = <select id='ans1'><option>?</option><option>DCE&ang;</option><option>ABE&ang;</option><option>BAE&ang;</option></select><br><br>ii.   BDE&ang; = <input type='text' id='ans2' /><br><br>iii.  AB = <select id='ans3'><option>?</option><option>BE</option><option>BD</option><option>BC</option></select><br><br>iv.   ABE&ang; = <input type='text' id='ans4' /><br><br>v.    AEB&ang; = <input type='text' id='ans5' /><br><br>vi.   AE = <select id='ans6'><option>?</option><option>AB</option><option>BC</option><option>CD</option></select><br><br>vii.  DCE&ang; = <select id='ans7'><option>?</option><option>CDE&ang;</option><option>DBC&ang;</option><option>DEC&ang;</option></select><br><br>viii. DE = <select id='ans8'><option>?</option><option>DC</option><option>CE</option><option>BE</option></select>";
+
+
+}
+if(num==3){
+inf.innerHTML="";
+les3.style.display='block';
+but2.style.display='block';
+but1.style.display='none';
+btn.style.display='none';
+infbox.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br><br>i.   QPR&ang; = <input type='text' id='ans9' /><br><br>ii.  RQ = <select id='ans10'><option>?</option><option>QP</option><option>PR</option><option>කිව නොහැක</option></select>";
+
+
+}
+
+
+}
+
+
+var ans=0;var cw1,cw2,cw3,cw4,cw5,cw6,cw7,cw8,cw9,cw10;
+function ok1(){
+btn.disabled=false;
+but1.style.display='none';
+if(num==2 && ans1.selectedIndex==3){cw1='&check;';m++;}else{cw1='&cross;'}
+
+if(num==2 && ans2.value==40){cw2='&check;';m++;}else{cw2='&cross;'}
+
+if(num==2 && ans3.selectedIndex==2){cw3='&check;';m++;}else{cw3='&cross;'}
+
+if(num==2 && ans4.value==70){cw4='&check;';m++;}else{cw4='&cross;'}
+if(num==2 && ans5.value==70){cw5='&check;';m++;}else{cw5='&cross;'}
+
+if(num==2 && ans6.selectedIndex==1){cw6='&check;';m++;}else{cw6='&cross;'}
+if(num==2 && ans7.selectedIndex==3){cw7='&check;';m++;}else{cw7='&cross;'}
+if(num==2 && ans8.selectedIndex==1){cw8='&check;';m++;}else{cw8='&cross;'}
+
+check1.innerHTML="<b>ප්‍රශ්න අංක 1 </b><br>i.    CDE&ang; = "+ans1.value+" <span style='color:red'>"+cw1+"</span><br>ii.   BDE&ang; = "+ans2.value+"&deg; <span style='color:red'>"+cw2+"</span><br>iii.  AB = "+ans3.value+"  <span style='color:red'>"+cw3+"</span><br>iv.   ABE&ang; = "+ans4.value+"&deg;  <span style='color:red'>"+cw4+"</span><br>v.    AEB&ang; = "+ans5.value+"&deg;  <span style='color:red'>"+cw5+"</span><br>vi.   AE = "+ans6.value+"  <span style='color:red'>"+cw6+"</span><br>vii.  DCE&ang; = "+ans7.value+"  <span style='color:red'>"+cw7+"</span><br>viii. DE = "+ans8.value+"  <span style='color:red'>"+cw8+"</span>";
+
+infbox.innerHTML="";
+
+}
+function ok2(){
+btn.disabled=false;
+but2.style.display='none';
+
+if(num==3 && ans9.value==58){cw9='&check;';m++;}else{cw9='&cross;'}
+if(num==3 && ans10.selectedIndex==2){cw10='&check;';m++;}else{cw10='&cross;'}
+check2.innerHTML="<b>ප්‍රශ්න අංක 2 </b><br>i.   QPR&ang; =  "+ans9.value+"&deg; <span style='color:red'>"+cw9+"</span><br>ii.  RQ =  "+ans10.value+" <span style='color:red'>"+cw10+"</span>";
+
+mark.style.fontSize='40px';
+mark.style.color='red';
+mark.innerHTML= " &nbsp &nbsp " + (m *10)+"%";
+infbox.innerHTML="";
+}
+
+
+
+
+
+function again(){window.location.reload();}
+</script>
+
+
+
+
+</body></html>
